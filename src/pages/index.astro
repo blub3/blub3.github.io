@@ -1,0 +1,28 @@
+---
+import Site from '../layouts/Site.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { publishedProjects } from '../lib/projects';
+
+const featured = (await publishedProjects())
+  .filter(({ data }) => data.featuredOrder !== undefined)
+  .sort((a, b) => a.data.featuredOrder! - b.data.featuredOrder!);
+---
+<Site description="Software projects by blub3, from desktop media tools to modern software for older hardware.">
+  <section class="wrap home-intro">
+    <div>
+      <h1 class="hero-wordmark">blub<span>3</span></h1>
+      <p class="lead">I vibe code all kinds of software projects and love experimenting with AI. I collect hardware old and new, and my favorite projects bring modern software to older machines.</p>
+    </div>
+    <img class="hero-mark" src="/blub3.png" width="256" height="256" alt="" />
+  </section>
+  <section class="wrap project-section" aria-labelledby="featured">
+    <div class="section-head">
+      <h2 id="featured">Selected projects</h2>
+      <a class="text-link" href="/projects/">All projects</a>
+    </div>
+    <div class="project-grid">
+      {featured.map((project) => <ProjectCard project={project} />)}
+    </div>
+    <p class="cover-credit"><a href="/projects/huehuecoyotl/#credits">Huehuecoyotl demo media credits</a></p>
+  </section>
+</Site>

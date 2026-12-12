@@ -1,0 +1,143 @@
+<dialog class="hue-lightbox" aria-label="Huehuecoyotl screenshots">
+  <header class="hue-lightbox-header">
+    <h2 class="hue-lightbox-heading" aria-live="polite">
+      <span data-title></span> <small data-count></small>
+    </h2>
+    <form method="dialog">
+      <button type="submit" class="hue-lightbox-control" aria-label="Close screenshots" autofocus>×</button>
+    </form>
+  </header>
+  <div class="hue-lightbox-stage" tabindex="0" role="group" aria-label="Screenshot. Use the arrow keys to pan when zoomed.">
+    <img alt="" draggable="false" />
+  </div>
+  <footer class="hue-lightbox-footer">
+    <div class="hue-lightbox-controls" role="group" aria-label="Browse screenshots">
+      <button type="button" class="hue-lightbox-control" aria-label="Previous screenshot" data-direction="-1">←</button>
+      <button type="button" class="hue-lightbox-control" aria-label="Next screenshot" data-direction="1">→</button>
+    </div>
+    <p class="hue-lightbox-hint">
+      <span data-fit-hint>Swipe to browse · Pinch to zoom</span>
+      <span data-zoom-hint hidden>Drag to pan · Pinch to zoom</span>
+    </p>
+    <div class="hue-lightbox-controls" role="group" aria-label="Screenshot zoom">
+      <button type="button" class="hue-lightbox-control" aria-label="Zoom out" data-zoom-out>−</button>
+      <button type="button" class="hue-lightbox-control hue-lightbox-fit" aria-label="Fit screenshot in view" data-fit>Fit</button>
+      <button type="button" class="hue-lightbox-control" aria-label="Zoom in" data-zoom-in>+</button>
+    </div>
+  </footer>
+</dialog>
+
+<style>
+  :global(html:has(.hue-lightbox[open])) { overflow: hidden; }
+
+  .hue-lightbox {
+    width: min(74rem, calc(100% - 2rem));
+    height: min(53rem, calc(100dvh - 2rem));
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #6b547a;
+    border-radius: .9rem;
+    background: #21182c;
+    color: #fbf3ff;
+    box-shadow: 0 1rem 5rem #0009;
+  }
+
+  .hue-lightbox[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  .hue-lightbox::backdrop { background: #130c1be8; }
+
+  .hue-lightbox-header, .hue-lightbox-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .65rem;
+    padding: .55rem .85rem;
+  }
+
+  .hue-lightbox-heading {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: .25rem .75rem;
+    font-size: clamp(1.05rem, 3vw, 1.35rem);
+    letter-spacing: -.025em;
+    line-height: 1.2;
+  }
+
+  .hue-lightbox-heading small {
+    color: #d6c6df;
+    font: 600 .8rem/1.2 var(--mono);
+    white-space: nowrap;
+  }
+
+  .hue-lightbox-stage {
+    background: #100d15;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .hue-lightbox-stage[data-zoomed] { cursor: grab; }
+  .hue-lightbox-stage[data-zoomed]:active { cursor: grabbing; }
+
+  .hue-lightbox-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  .hue-lightbox-controls { display: flex; gap: .4rem; }
+
+  .hue-lightbox-control {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 .45rem;
+    border: 1px solid #725f80;
+    border-radius: .45rem;
+    background: #30243c;
+    color: inherit;
+    font: 650 1.3rem/1 system-ui, sans-serif;
+    cursor: pointer;
+  }
+
+  .hue-lightbox-control:hover { background: #493552; }
+  .hue-lightbox-control[aria-disabled="true"] { opacity: .56; cursor: default; }
+  .hue-lightbox-control[aria-disabled="true"]:hover { background: #30243c; }
+  .hue-lightbox-fit { font-size: .9rem; }
+  .hue-lightbox :focus-visible { outline: 2px solid #ffd49a; outline-offset: 3px; }
+  .hue-lightbox-stage:focus-visible { outline-offset: -3px; }
+
+  .hue-lightbox-hint { display: none; color: #d6c6df; font-size: .8rem; }
+
+  @media (pointer: coarse), (max-width: 650px) {
+    .hue-lightbox-hint { display: block; }
+  }
+
+  @media (max-width: 650px) {
+    .hue-lightbox {
+      width: calc(100% - 1rem);
+      height: calc(100dvh - 1rem);
+      border-radius: .65rem;
+    }
+
+    .hue-lightbox-header, .hue-lightbox-footer { padding-inline: .55rem; }
+    .hue-lightbox-footer { flex-wrap: wrap; }
+    .hue-lightbox-hint { order: 1; width: 100%; text-align: center; }
+  }
+</style>
+
+<script>
+  import { setupScreenshotLightbox } from '../scripts/hue-lightbox';
+
+  const dialog = document.querySelector<HTMLDialogElement>('.hue-lightbox');
+  if (dialog && typeof dialog.showModal === 'function') setupScreenshotLightbox(dialog);
+</script>

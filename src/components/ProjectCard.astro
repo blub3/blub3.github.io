@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import XenosArtwork from './XenosArtwork.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { project } = Astro.props;
+const { title, slug, summary, category, images } = project.data;
+const cover = images[0];
+---
+<article class="project-card">
+  {cover && (
+    <div class="project-art project-art--media">
+      <span class="bezel"><Image src={cover.src} alt={cover.alt} width={860} /></span>
+    </div>
+  )}
+  {slug === 'osx360' && <div class="project-art"><XenosArtwork /></div>}
+  <div class="project-card-copy">
+    {category && <p class="label">{category}</p>}
+    <h3><a class="card-link" href={`/projects/${slug}/`}>{title}</a></h3>
+    <p>{summary}</p>
+  </div>
+</article>

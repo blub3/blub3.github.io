@@ -1,0 +1,242 @@
+---
+import { getImage } from 'astro:assets';
+import HueScreenshot from './HueScreenshot.astro';
+import archivePlayback from '../assets/huehuecoyotl/meridian/archive-playback.png';
+import archiveParts from '../assets/huehuecoyotl/meridian/archive-parts.png';
+import walkthrough from '../assets/huehuecoyotl/meridian/archive-walkthrough.mp4?url';
+import '../styles/hue-features.css';
+
+const walkthroughPoster = await getImage({ src: archivePlayback, width: 1440, format: 'webp', quality: 'high' });
+const libraries = [
+  {
+    id: 'video', label: 'Movies and shows', folder: 'nas.local / Series',
+    file: 'Series / The Meridian Relay / Season 1 / The Meridian Relay S01E01.mkv',
+    scan: 'The scanner reads the series name and episode number from the path. A matching sidecar such as The Meridian Relay S01E01.en.srt is offered alongside embedded subtitles.',
+    match: 'With your TMDB key, huehuecoyotl can fetch the show artwork, synopsis and episode title. An ambiguous match waits for you to review it.',
+    result: 'One show page with seasons, episodes and available file versions. Audio and subtitle language preferences follow the series.',
+  },
+  {
+    id: 'music', label: 'Music', folder: 'This computer / Music',
+    file: 'Music / An album / 01 First track.flac',
+    scan: 'Tags identify the artist, album, disc and track. The app also reads quality information. If tags are missing, folder and file names provide a fallback.',
+    match: 'With online lookup enabled, MusicBrainz identifies the release and Cover Art Archive supplies album covers. Copies of one release can share a page as versions. A different edition can have its own page.',
+    result: 'One browsable catalog of albums, artists, genres and tracks. Pick an album version and use the Quality lens to find Hi-Res, lossless, saved or multi-version albums.',
+  },
+  {
+    id: 'books', label: 'Audiobooks', folder: 'nas.local / Audiobooks',
+    file: 'Audiobooks / Ines Calloway / Meridian Tales / The Keeper of Relay Nine.m4b',
+    scan: 'Book metadata comes from metadata.opf, text sidecars, NFO, tags and lastly names. M4B or MP3 can carry chapters. Multi-file books get one chapter per file.',
+    match: 'Open Library can fill in missing descriptions, dates and covers when online lookup is enabled. Books tagged with MusicBrainz IDs go to MusicBrainz. Local book metadata takes precedence.',
+    result: 'Browse by book, author, series or narrator. Resume a chapter where you stopped or continue with the next unfinished book in a series.',
+  },
+];
+
+const services = [
+  { name: 'The Movie Database (TMDB)', type: 'Movies and shows', access: 'Personal key required', description: 'Provides posters, descriptions, ratings and episode titles. Review uncertain matches or search by title, year or an ID. The key is checked before being stored in the system keyring.' },
+  { name: 'MusicBrainz', type: 'Music and tagged audiobooks', access: 'Optional online lookup', description: 'Matches artists and releases using album and artist names. Compare editions by country, label, format and track list. Books tagged with MusicBrainz IDs use this service too.' },
+  { name: 'Cover Art Archive', type: 'Music', access: 'Optional online lookup', description: 'Supplies album artwork for releases matched through MusicBrainz.' },
+  { name: 'Open Library', type: 'Audiobooks', access: 'Optional online lookup', description: 'Fills gaps in descriptions, dates and covers from title, author or ISBN. Matched author pages can show a photo and biography.' },
+  { name: 'TheAudioDB', type: 'Music', access: 'Optional personal key', description: 'Can enrich artist and album pages with imagery, biographies or artwork using MusicBrainz IDs. Artist biographies use the app language when available.' },
+  { name: 'Fanart.tv', type: 'Music', access: 'Optional personal key', description: 'Can enrich matched artist and album pages with logos, images, backgrounds and cover artwork using MusicBrainz IDs.' },
+];
+
+const formats = [
+  { id: 'video', label: 'Video', extensions: 'mkv mp4 m4v avi mov webm ts m2ts mts wmv mpg mpeg vob ogv flv 3gp iso', note: 'The library recognizes these video extensions. The codecs inside, the playback build and the device determine whether a particular file can play.' },
+  { id: 'music', label: 'Music', extensions: 'flac m4a mp4 wav aif aiff mp3 aac ogg oga opus wv', note: 'This includes FLAC, ALAC in M4A, PCM in WAV or AIFF, MP3, AAC, Vorbis, Opus and WavPack. MP4 in a music folder is for audio.' },
+  { id: 'books', label: 'Audiobooks', extensions: 'm4b m4a mp4 mp3 ogg oga opus flac', note: 'Protected Audible AAX and AAXC files are detected and listed with a note. The app cannot play them.' },
+  { id: 'subtitles', label: 'Subtitles', extensions: 'srt ass ssa vtt sub idx sup', note: 'The app offers embedded subtitles and matching sidecar files in the same folder, such as Film.en.srt or Film.de.forced.srt.' },
+];
+
+const archives = [
+  { format: 'ZIP and ZIP64', description: 'Reads stored and Deflate-compressed files, including supported split sets and archives encrypted with ZipCrypto or AES.' },
+  { format: 'tar, tar.gz and tgz', description: 'Reads uncompressed and gzip-compressed tar archives.' },
+  { format: 'RAR 4 and RAR 5', description: 'Reads stored files, including supported split sets and encrypted archives. Compressed RAR files are unsupported.' },
+  { format: '7z', description: 'Reads stored, LZMA and LZMA2 files, including solid, split and AES-256 encrypted archives.' },
+];
+
+const networkProtocols = [
+  { name: 'SMB 2/3 and NFS', description: 'Browse SMB shares with a user account or guest access. Connect to an NFS export by path.' },
+  { name: 'WebDAV over HTTPS', description: 'Use a password or access token, with optional client and custom CA certificates.' },
+  { name: 'FTP and FTPS', description: 'Use plain FTP or explicit or implicit TLS. FTPS supports client and custom CA certificates.' },
+  { name: 'SFTP', description: 'Sign in with a password, an Ed25519 or ECDSA key, an RSA key using SHA-2, or an OpenSSH user certificate.' },
+  { name: 'S3-compatible storage', description: 'Connect to Amazon S3, a self-hosted MinIO bucket or another compatible service. HTTPS is the default, with path-style addressing available for servers that need it.' },
+];
+
+const outputs = [
+  { id: 'direct', label: 'Direct ALSA', path: 'Exclusive DAC output', result: '96 kHz if the DAC accepts it', heading: 'Direct device with bit-perfect enabled', detail: 'Huehuecoyotl sends the track at its own sample rate if the DAC accepts it. ReplayGain is off and app volume is fixed at 100%. The exclusive device is unavailable to other apps while in use.' },
+  { id: 'wasapi', label: 'Direct WASAPI', path: 'Exclusive Windows output', result: '96 kHz if the device accepts it', heading: 'Exclusive output on Windows', detail: 'Choose a direct WASAPI device and enable bit-perfect music to send the track at its own sample rate on compatible hardware. ReplayGain is off and app volume is fixed at 100%.' },
+  { id: 'pipewire', label: 'PipeWire / Flatpak', path: 'System mixer', result: 'Actual output rate in Now Playing', heading: 'PipeWire controls the output rate', detail: 'PipeWire can switch to the track rate when that rate is allowed and no other app is playing. Huehuecoyotl does not report bit-perfect through PipeWire, even when rates match. The Linux Flatpak has no direct device access.' },
+];
+
+const capabilities = [
+  { title: 'Movies and series playback', description: 'Use hardware decoding where supported, choose audio tracks and subtitles, and resume where you stopped. Language choices are remembered per series. HDR video is tone-mapped to the screen.' },
+  { title: 'Music queue and playlists', description: 'Play or shuffle an album, reorder the queue, use same-format gapless playback or turn on full-screen Now Playing. Build your own playlists or use smart playlists such as Hi-Res gems, Recently added and Forgotten favourites.' },
+  { title: 'Audiobook controls', description: 'Listen at 0.5× to 3× without changing pitch. Skip by chapter or with adjustable back and forward controls. Set a sleep timer from 5 to 120 minutes or to the end of the chapter.' },
+  { title: 'Keyboard, remote and desktop controls', description: 'Use arrow keys, Enter and Back throughout the app. The Back trail lets you return several screens at once. Media keys and desktop media controls are available on Linux.' },
+  { title: 'Cuts, versions and editions', description: 'Choose between film or episode files by cut, quality or source. Versions of the same cut share a resume point. Copies of one music release can share an album page while a distinct edition gets its own entry.' },
+  { title: 'Privacy and diagnostics', description: 'The app needs no account and sends no telemetry. Share credentials, archive passwords and service keys stay in the system keyring. Diagnostic exports remove sensitive fields such as addresses and credentials.' },
+];
+---
+<div class="hue-feature-index">
+  <div class="feature-dark">
+    <section id="archives" class="wrap feature-section" aria-labelledby="archives-title">
+      <h2 id="archives-title">Browse and play inside archives</h2>
+      <p class="lead">Add the folder that holds your archives, on a local disk or a share. Huehuecoyotl brings supported videos, albums and audiobooks into your library without unpacking them first.</p>
+      <figure class="walkthrough-screen" id="archive-walkthrough">
+        <div class="bezel">
+          <video aria-label="Silent walkthrough from the library to an episode in a split archive" aria-describedby="walkthrough-caption" width="1920" height="1080" controls playsinline preload="none" poster={walkthroughPoster.src}>
+            <source src={walkthrough} type="video/mp4" />
+            <a href={walkthrough}>Download the walkthrough video</a>
+          </video>
+        </div>
+        <figcaption id="walkthrough-caption"><strong>From the library to playback · 19 seconds, silent.</strong> The clip opens Shows, selects <cite>The Meridian Relay</cite>, and plays episode three from a split 7z on an SFTP share. The title card gives way to a convoy crossing the salt flats with English subtitles.</figcaption>
+      </figure>
+      <dl class="hue-spec-list">
+        {archives.map(({ format, description }) => <div><dt>{format}</dt><dd>{description}</dd></div>)}
+      </dl>
+      <div class="feature-accordion library-options">
+        <details>
+          <summary>Locked, split or damaged archives</summary>
+          <p>Save archive passwords in the system keyring. The app can try them on locked archives in the background. For movies and episodes, the archive badge shows the parts and can identify missing or damaged ones. Seeking backwards can be slow in solid 7z or large ZipCrypto archives.</p>
+          <figure class="hue-detail-shot">
+            <HueScreenshot image={archiveParts} title="Archive details" width={1100} alt="Night Traffic’s archive details list all three 7z parts and show that the stored files support normal seeking." />
+            <figcaption>The archive badge lists the three parts of the episode.</figcaption>
+          </figure>
+        </details>
+        <details>
+          <summary>Save the media file itself</summary>
+          <p>Save and Save as copy the selected media file out of the archive. Tag editing leaves files inside archives untouched.</p>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <section id="library" class="wrap feature-section" aria-labelledby="library-title">
+    <h2 id="library-title">Follow a file through the library</h2>
+    <p class="lead">Add a source, tell the app what it holds, then see how your files become a browsable library.</p>
+    <fieldset class="feature-picker">
+      <legend>Choose an example folder</legend>
+      <div class="feature-options">
+        {libraries.map(({ id, label }, index) => (
+          <label><input id={`library-${id}`} name="library-example" type="radio" checked={index === 0} /><span>{label}</span></label>
+        ))}
+      </div>
+      {libraries.map(({ id, folder, file, scan, match, result }) => (
+        <div class="feature-panel" data-library={id}>
+          <div class="example-file"><strong>{folder}</strong><code>{file}</code></div>
+          <ol class="library-flow">
+            <li><h3>Scan the folder</h3><p>{scan}</p></li>
+            <li><h3>Find a match</h3><p>{match}</p></li>
+            <li><h3>Browse and play</h3><p>{result}</p></li>
+          </ol>
+        </div>
+      ))}
+    </fieldset>
+    <div class="feature-accordion library-options">
+      <details>
+        <summary>Connect a drive or network share</summary>
+        <p>Browse a local folder or connect to a <a href="#network">network source</a>. A folder holds one media type, so add its subfolders separately when it contains more than one. Offline sources keep their catalog entries and can be rescanned when they return.</p>
+      </details>
+      <details id="managed-library">
+        <summary>Import organized copies into a managed library</summary>
+        <p>Choose a writable library on this computer or a share. <strong>Add to Library</strong> previews names, tags and destinations before copying. You can also watch folders and import newly matched items automatically. Uncertain matches wait for review, and your originals stay in place.</p>
+      </details>
+      <details id="offline">
+        <summary>Save a file to play offline</summary>
+        <p>Save media from a share to this computer while keeping the same library entry and playback progress. Interrupted copies continue after a network drop or app restart. <strong>Save as…</strong> exports a separate copy the app does not track.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="network" class="wrap feature-section hue-network" aria-labelledby="network-title">
+    <h2 id="network-title">Connect to your storage</h2>
+    <p class="lead">Discover servers that announce themselves on your local network or enter an address yourself. Add several typed folders to one share and update its connection without losing watch history or saved copies.</p>
+    <dl class="hue-spec-list">
+      {networkProtocols.map(({ name, description }) => <div><dt>{name}</dt><dd>{description}</dd></div>)}
+    </dl>
+    <p class="feature-note">Credentials stay in the system keyring. Play can try an offline server again, and the library checks for it in the background.</p>
+  </section>
+
+  <div class="feature-tint">
+    <section id="metadata" class="wrap feature-section" aria-labelledby="metadata-title">
+      <h2 id="metadata-title">Choose what goes online</h2>
+      <p class="lead">Browse and play from local file information. Enable online lookup when you want artwork, details or help matching an item.</p>
+      <div class="feature-accordion service-list">
+        {services.map(({ name, type, access, description }) => (
+          <details>
+            <summary><span>{name}<small>{type}</small></span><span class="service-access">{access}</span></summary>
+            <p>{description}</p>
+          </details>
+        ))}
+      </div>
+      <p class="feature-note">Music and book lookups ask for permission before sending queries. TMDB, TheAudioDB and Fanart.tv are contacted only with the relevant key. You can review uncertain matches and keep your manual choices on rescans.</p>
+    </section>
+  </div>
+
+  <section id="formats" class="wrap feature-section" aria-labelledby="formats-title">
+    <h2 id="formats-title">Media formats</h2>
+    <p class="lead">Check which file extensions the library recognizes by media type.</p>
+    <fieldset class="feature-picker">
+      <legend>Choose a media type</legend>
+      <div class="feature-options">
+        {formats.map(({ id, label }, index) => (
+          <label><input id={`format-${id}`} name="media-format" type="radio" checked={index === 0} /><span>{label}</span></label>
+        ))}
+      </div>
+      {formats.map(({ id, extensions, note }) => (
+        <div class="feature-panel" data-format={id}>
+          <ul class="format-list" aria-label="Recognized extensions">
+            {extensions.split(' ').map((extension) => <li><code>.{extension}</code></li>)}
+          </ul>
+          <p>{note}</p>
+        </div>
+      ))}
+    </fieldset>
+  </section>
+
+  <div class="feature-dark">
+    <section id="hi-res" class="wrap feature-section" aria-labelledby="hi-res-title">
+      <h2 id="hi-res-title">Hi-Res from file to DAC</h2>
+      <p class="lead">Huehuecoyotl marks lossless tracks as Hi-Res when they exceed 16-bit depth or 48 kHz. A file’s badge describes the source. The signal path in Now Playing shows what actually reaches your output.</p>
+      <fieldset class="feature-picker signal-picker">
+        <legend>Try a 24-bit / 96 kHz FLAC on different outputs</legend>
+        <div class="feature-options">
+          {outputs.map(({ id, label }, index) => (
+            <label><input id={`output-${id}`} name="sound-output" type="radio" checked={index === 0} /><span>{label}</span></label>
+          ))}
+        </div>
+        {outputs.map(({ id, path, result, heading, detail }) => (
+          <div class="feature-panel" data-output={id}>
+            <ol class="signal-path" aria-label="Example signal path">
+              <li><span>File</span><strong>FLAC · 24-bit / 96 kHz</strong></li>
+              <li><span>Route</span><strong>{path}</strong></li>
+              <li><span>Output</span><strong>{result}</strong></li>
+            </ol>
+            <h3>{heading}</h3>
+            <p>{detail}</p>
+          </div>
+        ))}
+      </fieldset>
+      <p class="feature-note">In the app, choose a music device under Settings → Audio. Music can use ReplayGain per track or album when bit-perfect mode is off. Video uses the system default output.</p>
+    </section>
+  </div>
+
+  <section id="playback" class="wrap feature-section" aria-labelledby="playback-title">
+    <h2 id="playback-title">Playback and controls</h2>
+    <div class="feature-accordion playback-list">
+      {capabilities.map(({ title, description }) => (
+        <details><summary>{title}</summary><p>{description}</p></details>
+      ))}
+    </div>
+  </section>
+</div>
+
+<script>
+  function openLinkedLibraryDetail() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target instanceof HTMLDetailsElement && target.closest('.library-options')) target.open = true;
+  }
+
+  openLinkedLibraryDetail();
+  window.addEventListener('hashchange', openLinkedLibraryDetail);
+</script>

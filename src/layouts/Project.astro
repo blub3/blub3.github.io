@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Site from './Site.astro';
+import Huehuecoyotl from '../components/Huehuecoyotl.astro';
+import XboxProject from '../components/XboxProject.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { project } = Astro.props;
+const { title, summary, slug, status, images, repositories, docs, releases } = project.data;
+---
+<Site title={title} description={summary}>
+  {slug === 'huehuecoyotl' ? <Huehuecoyotl project={project} /> : slug === 'osx360' ? <XboxProject project={project} /> : (
+    <article class="wrap simple-page project-article">
+      <a class="back-link" href="/projects/">All projects</a>
+      <p class="label">{status}</p>
+      <h1>{title}</h1>
+      <p class="lead">{summary}</p>
+      {images.map(({ src, alt }) => <Image src={src} alt={alt} />)}
+      <slot />
+      {[...repositories, docs, releases].map((link) => link && <p><a href={link.url}>{link.label}</a></p>)}
+    </article>
+  )}
+</Site>

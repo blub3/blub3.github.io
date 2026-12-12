@@ -1,0 +1,31 @@
+---
+interface Props {
+  manualUrl: string;
+}
+const { manualUrl } = Astro.props;
+---
+<section class="wrap feature-section hue-faq" id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">Frequently asked questions</h2>
+  <div class="feature-accordion playback-list">
+    <details>
+      <summary>Is Huehuecoyotl available on Windows?</summary>
+      <p>Yes. Version 3.1.0 is available as an unsigned portable ZIP for 64-bit Windows 10 (version 2004 or later) and Windows 11. Linux has a Flatpak build. <a href={`${manualUrl}#3-install`}>Read the installation instructions</a>.</p>
+    </details>
+    <details>
+      <summary>Where can I find the current development version?</summary>
+      <p>Follow the <a class="text-link" href="https://github.com/blub3/huehuecoyotl/tree/main">main development branch on GitHub</a> for the latest source and build instructions.</p>
+    </details>
+    <details>
+      <summary>Which network shares can I use?</summary>
+      <p>Huehuecoyotl connects to SMB 2/3, NFS, WebDAV, FTP, FTPS, SFTP and S3-compatible storage. Add the folders you want in Sources and choose what each one holds. <a href="#network">See network source and sign-in options</a>.</p>
+    </details>
+    <details>
+      <summary>Which metadata services need a key?</summary>
+      <p>TMDB needs your own key for movie and show information. TheAudioDB and Fanart.tv use optional personal keys. MusicBrainz, Cover Art Archive and Open Library need no personal key, but their lookups are opt-in. Keys are stored in the system keyring. <a href="#metadata">See all metadata services</a>.</p>
+    </details>
+    <details>
+      <summary>What works offline?</summary>
+      <p>You can browse the local library and play local files or copies you’ve saved to this computer, with resume points and watched marks intact. A disconnected share’s entries stay visible, but playback needs the share or a local copy. New online metadata lookups need an internet connection.</p>
+    </details>
+  </div>
+</section>

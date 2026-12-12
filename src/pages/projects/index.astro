@@ -1,0 +1,16 @@
+---
+import Site from '../../layouts/Site.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { publishedProjects } from '../../lib/projects';
+
+const projects = await publishedProjects();
+---
+<Site title="Projects">
+  <section class="wrap simple-page" aria-labelledby="catalog-title">
+    <h1 id="catalog-title">Projects</h1>
+    <div class="project-grid catalog">
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </div>
+    <p class="cover-credit"><a href="/projects/huehuecoyotl/#credits">Huehuecoyotl demo media credits</a></p>
+  </section>
+</Site>

@@ -1,0 +1,22 @@
+---
+interface Props {
+  entries: { date: string; label: string; title: string; description: string }[];
+  next: string;
+}
+const { entries, next } = Astro.props;
+---
+<section class="wrap project-timeline" id="timeline" aria-labelledby="timeline-title">
+  <h2 id="timeline-title">Development timeline</h2>
+  <ol class="timeline-entries">
+    {entries.map(({ date, label, title, description }) => (
+      <li>
+        <time datetime={date}>{label}</time>
+        <div><h3>{title}</h3><p>{description}</p></div>
+      </li>
+    ))}
+  </ol>
+  <aside class="timeline-next" aria-labelledby="timeline-next-title">
+    <h3 id="timeline-next-title">What’s next</h3>
+    <p>{next}</p>
+  </aside>
+</section>

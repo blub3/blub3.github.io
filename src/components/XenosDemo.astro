@@ -1,0 +1,112 @@
+---
+import '../styles/xenos-demo.css';
+---
+<xenos-demo class="bench-diagram" id="xenos-demo">
+  <h3>Run a pixel comparison</h3>
+  <p class="demo-note">This browser simulation uses small sample images to show how XenosTestBench checks a render against its reference.</p>
+  <form>
+    <label>GPU test
+      <select name="test">
+        <option value="triangle">Vertex-color triangle</option>
+        <option value="clear">Framebuffer clear</option>
+        <option value="scissor">Scissor clipping</option>
+      </select>
+    </label>
+    <label>Simulated output
+      <select name="fault">
+        <option value="clean">Expected output</option>
+        <option value="drift">Color off by 2</option>
+        <option value="bug">Visible rendering error</option>
+      </select>
+    </label>
+    <label>Channel tolerance
+      <select name="tolerance">
+        <option value="0">Exact match (0)</option>
+        <option value="2">Allow up to 2</option>
+      </select>
+    </label>
+    <button class="button button--mint" type="submit">Run test</button>
+  </form>
+  <p class="demo-test" data-explanation></p>
+  <div class="demo-images">
+    <figure><figcaption>Simulated render</figcaption><canvas width="32" height="32" data-render role="img" aria-label="Simulated GPU render"></canvas></figure>
+    <figure><figcaption>Reference</figcaption><canvas width="32" height="32" data-reference role="img" aria-label="Expected reference image"></canvas></figure>
+    <figure><figcaption>Pixel difference</figcaption><canvas width="32" height="32" data-difference role="img" aria-label="Pixels beyond the selected tolerance"></canvas></figure>
+  </div>
+  <p class="demo-result" role="status"></p>
+  <noscript><p>The demo needs JavaScript to compare pixels. A pixel fails when any color channel differs by more than the test’s tolerance.</p></noscript>
+</xenos-demo>
+
+<script>
+  const size = 32;
+  const background = [15, 27, 45];
+  const descriptions = {
+    triangle: 'Checks that colors blend across a triangle from three differently colored vertices.',
+    clear: 'Checks that clearing the framebuffer writes the expected color to every pixel.',
+    scissor: 'Checks that drawing changes pixels inside the clipping rectangle and leaves everything outside it alone.',
+  };
+
+  function sample(test: string, x: number, y: number, broken: boolean) {
+    if (test === 'clear') {
+      return broken && x > 23 ? background : [45, 160, 118];
+    }
+    if (test === 'scissor') {
+      const inside = x >= 7 && x < (broken ? 28 : 24) && y >= 9 && y < 23;
+      return inside ? [55, 174, 221] : background;
+    }
+    const height = (y - 4) / 24;
+    const halfWidth = height * 12;
+    if (height < 0 || height > 1 || Math.abs(x - 15.5) > halfWidth) return background;
+    if (broken && x > 18 && y > 17) return background;
+    const right = (x - 15.5 + halfWidth) / (halfWidth * 2);
+    return [70 + 160 * (1 - height), 65 + 155 * height * (1 - right), 90 + 150 * height * right].map(Math.round);
+  }
+
+  class XenosDemo extends HTMLElement {
+    connectedCallback() {
+      const form = this.querySelector('form')!;
+      const explanation = this.querySelector('[data-explanation]')!;
+      const result = this.querySelector<HTMLElement>('[role="status"]')!;
+      const contexts = [...this.querySelectorAll('canvas')].map((canvas) => canvas.getContext('2d')!);
+
+      const run = () => {
+        const fields = new FormData(form);
+        const test = String(fields.get('test')) as keyof typeof descriptions;
+        const fault = fields.get('fault');
+        const tolerance = Number(fields.get('tolerance'));
+        const images = contexts.map((context) => context.createImageData(size, size));
+        let mismatches = 0;
+        let largest = 0;
+
+        for (let y = 0; y < size; y++) {
+          for (let x = 0; x < size; x++) {
+            const expected = sample(test, x, y, false);
+            const actual = sample(test, x, y, fault === 'bug').slice();
+            if (fault === 'drift' && x >= 14 && x < 19 && y >= 15 && y < 20) actual[0] += 2;
+            const delta = Math.max(...actual.map((value, channel) => Math.abs(value - expected[channel])));
+            const outsideTolerance = delta > tolerance;
+            mismatches += Number(outsideTolerance);
+            largest = Math.max(largest, delta);
+            const diff = outsideTolerance ? [255, 111, 77] : background;
+            [actual, expected, diff].forEach((pixel, image) => {
+              images[image].data.set([...pixel, 255], (y * size + x) * 4);
+            });
+          }
+        }
+        contexts.forEach((context, index) => context.putImageData(images[index], 0, 0));
+        explanation.textContent = descriptions[test];
+        result.dataset.outcome = mismatches ? 'fail' : 'pass';
+        result.textContent = `${mismatches ? 'Fail' : 'Pass'} · ${mismatches} of ${size * size} pixels outside tolerance · Maximum channel difference ${largest}`;
+        contexts[2].canvas.setAttribute('aria-label', `Difference map showing ${mismatches} pixels outside tolerance`);
+      };
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        run();
+      });
+      run();
+    }
+  }
+
+  customElements.define('xenos-demo', XenosDemo);
+</script>

@@ -1,0 +1,148 @@
+---
+import rotation from '../assets/osx360/captures/rotation-window.webp';
+import renderToTexture from '../assets/osx360/captures/render-to-texture-window.webp';
+import textureRender from '../assets/osx360/captures/texture-render.png';
+import textureReference from '../assets/osx360/captures/texture-reference.png';
+import textureDifference from '../assets/osx360/captures/texture-difference.png';
+import vertexRender from '../assets/osx360/captures/vertexcolor-render.png';
+import vertexReference from '../assets/osx360/captures/vertexcolor-reference.png';
+import vertexDifference from '../assets/osx360/captures/vertexcolor-difference.png';
+
+const screenshots = [
+  { image: rotation, caption: 'Rotation · 1,024 of 1,024 pixels passed', alt: 'XenosTestBench on Tiger showing a rotated multicolored square, test catalog, reference image and pixel difference view.' },
+  { image: renderToTexture, caption: 'Render to texture · 2,048 of 2,048 pixels passed', alt: 'XenosTestBench on Tiger showing a smooth multicolored gradient, reference image and explanation of the two-pass texture test.' },
+];
+const runs = [
+  {
+    title: 'Textured triangle · 276 mismatched pixels', description: 'In this early run, the Xbox drew the right outline with the wrong texture colors. The difference map highlights the incorrect triangle.',
+    images: [[textureRender, 'Rendered triangle with incorrect colors'], [textureReference, 'Expected triangle with a multicolored texture'], [textureDifference, 'The 276 mismatched pixels form the triangle']],
+  },
+  {
+    title: 'Vertex-color triangle · exact pixel match', description: 'The Xbox’s interpolated colors matched the reference at all 1,024 pixels. The difference map is empty.',
+    images: [[vertexRender, 'Xbox render of a triangle shaded with three vertex colors'], [vertexReference, 'Reference triangle with the same colors'], [vertexDifference, 'Empty difference map with no mismatched pixels']],
+  },
+] as const;
+const labels = ['Xbox render', 'Reference', 'Pixel difference'];
+---
+<section id="xenos-captures" class="bench-captures" aria-labelledby="xenos-captures-title">
+  <h3 id="xenos-captures-title">Captured on an Xbox 360 Slim</h3>
+  <p>Open a screenshot to see the test catalog, render, reference and difference panes in the real app.</p>
+  <div class="capture-windows">
+    {screenshots.map(({ image, caption, alt }) => (
+      <figure>
+        <a href={image.src} aria-label={`Open full-size screenshot: ${caption}`}>
+          <img src={image.src} width={image.width} height={image.height} alt={alt} loading="lazy" />
+        </a>
+        <figcaption>{caption}</figcaption>
+      </figure>
+    ))}
+  </div>
+  <h4>Compare saved test runs</h4>
+  <p>Click a pixel in any pane or use the arrow keys to compare its RGB values. Zoom in around your selection. Orange marks a changed pixel in the difference map.</p>
+  {runs.map(({ title, description, images }, index) => (
+    <details open={index === 0}>
+      <summary>{title}</summary>
+      <p>{description}</p>
+      <pixel-inspector>
+        <div class="pixel-tools" hidden>
+          <label>Zoom <select><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label>
+          <p role="status" aria-live="polite"></p>
+        </div>
+        <div class="demo-images capture-pixels">
+          {images.map(([image, alt], imageIndex) => (
+            <figure>
+              <img src={image.src} width={image.width} height={image.height} alt={alt} loading="lazy" />
+              <canvas width="256" height="256" tabindex="0" role="img" aria-label={`${labels[imageIndex]} pixel picker. Use the arrow keys to move.`} hidden></canvas>
+              <figcaption>{labels[imageIndex]}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </pixel-inspector>
+    </details>
+  ))}
+</section>
+
+<script>
+  class PixelInspector extends HTMLElement {
+    async connectedCallback() {
+      const sources = [...this.querySelectorAll('img')];
+      const panes = [...this.querySelectorAll('canvas')];
+      const tools = this.querySelector<HTMLElement>('.pixel-tools')!;
+      const zoom = tools.querySelector('select')!;
+      const readout = tools.querySelector('[role="status"]')!;
+
+      try {
+        const bitmaps = await Promise.all(sources.map(async (image) => {
+          const response = await fetch(image.src);
+          if (!response.ok) throw new Error('Capture unavailable');
+          return createImageBitmap(await response.blob(), { colorSpaceConversion: 'none' });
+        }));
+        const [actual, expected] = bitmaps.map((bitmap) => {
+          const canvas = document.createElement('canvas');
+          canvas.width = bitmap.width;
+          canvas.height = bitmap.height;
+          const context = canvas.getContext('2d')!;
+          context.drawImage(bitmap, 0, 0);
+          return context.getImageData(0, 0, bitmap.width, bitmap.height).data;
+        });
+        const edge = bitmaps[0].width;
+        let x = Math.floor(edge / 2);
+        let y = x;
+        let left = 0;
+        let top = 0;
+        let visible = edge;
+
+        function draw(center = false) {
+          visible = edge / Number(zoom.value);
+          if (center || x < left || x >= left + visible || y < top || y >= top + visible) {
+            left = Math.max(0, Math.min(edge - visible, x - Math.floor(visible / 2)));
+            top = Math.max(0, Math.min(edge - visible, y - Math.floor(visible / 2)));
+          }
+          panes.forEach((pane, index) => {
+            const context = pane.getContext('2d')!;
+            const pixelSize = pane.width / visible;
+            const markerX = (x - left) * pixelSize;
+            const markerY = (y - top) * pixelSize;
+            context.imageSmoothingEnabled = false;
+            context.drawImage(bitmaps[index], left, top, visible, visible, 0, 0, pane.width, pane.height);
+            context.strokeStyle = '#000';
+            context.lineWidth = 3;
+            context.strokeRect(markerX + 1.5, markerY + 1.5, pixelSize - 3, pixelSize - 3);
+            context.strokeStyle = '#fff';
+            context.lineWidth = 1;
+            context.strokeRect(markerX + 1.5, markerY + 1.5, pixelSize - 3, pixelSize - 3);
+          });
+          const offset = (y * edge + x) * 4;
+          const rgb = (pixels: Uint8ClampedArray) => Array.from(pixels.subarray(offset, offset + 3)).join(', ');
+          readout.textContent = `Pixel (${x}, ${y}) · Actual RGB (${rgb(actual)}) · Expected RGB (${rgb(expected)})`;
+        }
+
+        zoom.addEventListener('change', () => draw(true));
+        for (const pane of panes) {
+          pane.addEventListener('click', (event) => {
+            const bounds = pane.getBoundingClientRect();
+            x = left + Math.min(visible - 1, Math.max(0, Math.floor((event.clientX - bounds.left) / bounds.width * visible)));
+            y = top + Math.min(visible - 1, Math.max(0, Math.floor((event.clientY - bounds.top) / bounds.height * visible)));
+            draw();
+          });
+          pane.addEventListener('keydown', (event) => {
+            const moves: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+            const step = moves[event.key];
+            if (!step) return;
+            event.preventDefault();
+            x = Math.max(0, Math.min(edge - 1, x + step[0]));
+            y = Math.max(0, Math.min(edge - 1, y + step[1]));
+            draw();
+          });
+        }
+        draw();
+        tools.hidden = false;
+        sources.forEach((image) => { image.hidden = true; });
+        panes.forEach((pane) => { pane.hidden = false; });
+      } catch {
+        // The original image comparison is still available if the viewer cannot load.
+      }
+    }
+  }
+  customElements.define('pixel-inspector', PixelInspector);
+</script>
