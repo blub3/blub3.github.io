@@ -1,22 +1,59 @@
 ---
+import type { CollectionEntry } from 'astro:content';
+import MilestoneEntry from './MilestoneEntry.astro';
+import '../styles/project-progress.css';
+
 interface Props {
-  entries: { date: string; label: string; title: string; description: string }[];
-  next: string;
+  entries: CollectionEntry<'milestones'>[];
+  next: CollectionEntry<'projects'>['data']['next'];
+  intro: string;
 }
-const { entries, next } = Astro.props;
+
+const { entries, next, intro } = Astro.props;
+const recent = entries.slice(0, 3);
+const earlier = entries.slice(3);
 ---
-<section class="wrap project-timeline" id="timeline" aria-labelledby="timeline-title">
-  <h2 id="timeline-title">Development timeline</h2>
-  <ol class="timeline-entries">
-    {entries.map(({ date, label, title, description }) => (
-      <li>
-        <time datetime={date}>{label}</time>
-        <div><h3>{title}</h3><p>{description}</p></div>
-      </li>
-    ))}
-  </ol>
-  <aside class="timeline-next" aria-labelledby="timeline-next-title">
-    <h3 id="timeline-next-title">What’s next</h3>
-    <p>{next}</p>
-  </aside>
+<section class="wrap project-progress" id="timeline" aria-labelledby="timeline-title">
+  <h2 id="timeline-title">Development progress</h2>
+  <p class="lead">{intro}</p>
+  {recent.length > 0 && (
+    <div class="progress-story" data-progress-story>
+      <div class="progress-rail">
+        <h3>Story so far</h3>
+        <ol class="progress-list">
+          {recent.map((entry, index) => <MilestoneEntry entry={entry} expanded={index === 0} />)}
+        </ol>
+        {earlier.length > 0 && (
+          <details class="progress-archive" data-progress-archive>
+            <summary>Earlier milestones</summary>
+            <ol class="progress-list" start={recent.length + 1}>
+              {earlier.map((entry) => <MilestoneEntry entry={entry} />)}
+            </ol>
+          </details>
+        )}
+      </div>
+      <div class="progress-panel" data-progress-panel hidden></div>
+    </div>
+  )}
+  {next.length > 0 && (
+    <aside class="progress-next" aria-labelledby="progress-next-title">
+      <h3 id="progress-next-title">What still needs work</h3>
+      <div class="progress-next-grid">
+        {next.map(({ title, description }) => (
+          <article>
+            <h4>{title}</h4>
+            <p>{description}</p>
+          </article>
+        ))}
+      </div>
+    </aside>
+  )}
 </section>
+
+<script>
+  import { setupProjectProgress } from '../scripts/project-progress';
+
+  for (const story of document.querySelectorAll<HTMLElement>('[data-progress-story]')) {
+    setupProjectProgress(story);
+  }
+</script>

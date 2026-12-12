@@ -3,6 +3,11 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const link = z.object({ label: z.string().min(1), url: z.url({ protocol: /^https?$/ }) });
+const text = z.string().trim().min(1);
+const sourceUrl = z.url({ protocol: /^https$/ }).pipe(z.string().refine((value) => {
+  const url = new URL(value);
+  return url.hostname !== 'github.com' || !url.pathname.split('/').includes('releases');
+}, 'Use a source, documentation or test-record URL instead of a GitHub release URL.'));
 
 const projects = defineCollection({
   loader: glob({ base: './src/content/projects', pattern: '*.md' }),
@@ -18,7 +23,39 @@ const projects = defineCollection({
     repositories: z.array(link).default([]),
     docs: link.optional(),
     releases: link.optional(),
+    next: z.array(z.object({ title: text, description: text })).default([]),
   }),
 });
 
-export const collections = { projects };
+const milestones = defineCollection({
+  loader: glob({ base: './src/content/milestones', pattern: '{huehuecoyotl,osx360}/*.md' }),
+  schema: ({ image }) => z.object({
+    date: z.iso.date(),
+    label: text,
+    title: text,
+    summary: text,
+    status: text,
+    order: z.number().int().nonnegative().default(100),
+    draft: z.boolean().default(false),
+    source: z.object({ label: text, url: sourceUrl }),
+    image: z.object({ src: image(), alt: text, caption: text }).optional(),
+  }),
+});
+
+const xboxTools = defineCollection({
+  loader: glob({ base: './src/content/xbox-tools', pattern: '*.md' }),
+  schema: ({ image }) => z.object({
+    title: text,
+    summary: text,
+    order: z.number().int().nonnegative().default(100),
+    draft: z.boolean().default(false),
+    image: z.object({ src: image(), alt: text }).optional(),
+    indicators: z.array(text).max(4).optional(),
+    links: z.array(z.object({
+      label: text,
+      url: z.union([sourceUrl, z.string().regex(/^#[a-z0-9]+(?:-[a-z0-9]+)*$/)]),
+    })).default([]),
+  }),
+});
+
+export const collections = { projects, milestones, xboxTools };

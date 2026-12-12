@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import { formatMilestoneDate } from '../lib/milestones';
+
+interface Props {
+  entry: CollectionEntry<'milestones'>;
+  expanded?: boolean;
+}
+
+const { entry, expanded = false } = Astro.props;
+const { data } = entry;
+const id = `milestone-${entry.id.replaceAll('/', '-')}`;
+const { Content } = await render(entry);
+---
+<li>
+  <details name="project-milestones" data-milestone open={expanded}>
+    <summary aria-controls={id}>
+      <time datetime={data.date}>{formatMilestoneDate(data.date)}</time>
+      <strong>{data.label}</strong>
+    </summary>
+    <article class="milestone-detail" id={id} aria-labelledby={`${id}-title`}>
+      <div class="milestone-copy">
+        <p class="milestone-status">{data.status}</p>
+        <h4 id={`${id}-title`}>{data.title}</h4>
+        <p>{data.summary}</p>
+        {entry.body?.trim() && <div class="milestone-notes"><Content /></div>}
+        <a href={data.source.url}>{data.source.label}</a>
+      </div>
+      {data.image && (
+        <figure>
+          <div class="bezel">
+            <Image src={data.image.src} alt={data.image.alt} width={1100} quality="high" />
+          </div>
+          <figcaption>{data.image.caption}</figcaption>
+        </figure>
+      )}
+    </article>
+  </details>
+</li>

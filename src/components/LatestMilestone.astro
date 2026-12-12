@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatMilestoneDate } from '../lib/milestones';
+
+interface Props {
+  entry?: CollectionEntry<'milestones'>;
+}
+
+const { entry } = Astro.props;
+---
+{entry && (
+  <p class="project-latest">
+    <span>Latest · <time datetime={entry.data.date}>{formatMilestoneDate(entry.data.date)}</time></span>
+    <a href="#timeline">{entry.data.label}</a>
+  </p>
+)}

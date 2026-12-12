@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import '../styles/xbox-tools.css';
+
+const entries = await getCollection('xboxTools', ({ data }) => !data.draft);
+entries.sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
+const tools = await Promise.all(entries.map(async (entry) => ({ entry, ...await render(entry) })));
+---
+{tools.length > 0 && (
+  <section class="xbox-tools" id="tools" aria-labelledby="xbox-tools-title">
+    <div class="wrap">
+      <h2 id="xbox-tools-title">Tools for the port</h2>
+      <p class="lead">Apps for seeing what the Xbox 360 hardware is doing under Mac OS X Tiger.</p>
+      <div class="xbox-tool-grid">
+        {tools.map(({ entry: { id, data, body }, Content }) => (
+          <article class="xbox-tool" id={`tool-${id}`} aria-labelledby={`tool-${id}-title`}>
+            {data.image ? (
+              <figure class="xbox-tool-art">
+                <Image src={data.image.src} alt={data.image.alt} width={760} quality="high" />
+              </figure>
+            ) : data.indicators?.length ? (
+              <div class="xbox-tool-art xbox-tool-art--stats" aria-hidden="true">
+                {data.indicators.map((indicator) => <span>{indicator}</span>)}
+              </div>
+            ) : null}
+            <div class="xbox-tool-copy">
+              <h3 id={`tool-${id}-title`}>{data.title}</h3>
+              <p>{data.summary}</p>
+              {(body?.trim() || data.links.length > 0) && (
+                <details>
+                  <summary>Explore {data.title}</summary>
+                  <div class="xbox-tool-details">
+                    <Content />
+                    {data.links.length > 0 && (
+                      <ul class="link-row">
+                        {data.links.map(({ label, url }) => <li><a class="text-link" href={url}>{label}</a></li>)}
+                      </ul>
+                    )}
+                  </div>
+                </details>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

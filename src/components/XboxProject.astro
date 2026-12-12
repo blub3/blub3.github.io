@@ -5,6 +5,9 @@ import XenosArtwork from './XenosArtwork.astro';
 import XenosDemo from './XenosDemo.astro';
 import XenosCaptures from './XenosCaptures.astro';
 import DevelopmentTimeline from './DevelopmentTimeline.astro';
+import LatestMilestone from './LatestMilestone.astro';
+import XboxTools from './XboxTools.astro';
+import { getProjectMilestones } from '../lib/milestones';
 import benchIcon from '../assets/osx360/XenosTestBench-icon.png';
 
 interface Props {
@@ -27,7 +30,7 @@ const support = [
     title: 'Experimental',
     items: [
       ['Multicore CPU', 'All six Xenon hardware threads ran in Tiger with the experimental SMP profile enabled. It is off by default.'],
-      ['Xenos GPU', 'On-console rendering and controlled WindowServer repaint tests have passed. Experimental page flips are off by default.'],
+      ['Xenos GPU', 'On-console rendering and a controlled accelerated desktop trial have passed. Experimental page flips are off by default.'],
       ['Audio driver', 'Playback restart works, but the first part of the audio after silence can still be lost.'],
     ],
   },
@@ -35,7 +38,7 @@ const support = [
     status: 'open',
     title: 'Still needs work',
     items: [
-      ['Accelerated desktop', 'Quartz Extreme remains disabled. Native compositor acceleration and broader OpenGL support are still open.'],
+      ['Accelerated desktop', 'The accelerated trial covers measured scenes with manually loaded drivers. Quartz Extreme remains disabled by default, and broader OpenGL support is still open.'],
       ['Direct USB installation', 'Tiger’s installer can see and format the USB SSD. Installing directly from DVD to that SSD remains open.'],
       ['Broader USB support', 'Hubs, periodic transfers, UAS and hotplug remain outside the implemented OpenBIOS USB 2.0 path.'],
     ],
@@ -53,12 +56,7 @@ const benchSteps = [
   { title: 'Compare pixels', description: 'Look at the render alongside its reference and a difference image. The test records how many pixels fall outside its tolerance.' },
   { title: 'Revisit a run', description: 'The app saves images, seeds, timings and build identifiers so you can compare results across driver versions.' },
 ];
-const timeline = [
-  { date: '2026-11-14', label: '14 Nov 2026', title: 'Tiger boots from USB SSD', description: 'OpenBIOS reached the Tiger desktop from a cloned system on a directly attached USB SSD.' },
-  { date: '2026-11-23', label: '23 Nov 2026', title: 'WindowServer repaint tests pass', description: 'Controlled single-tile and overlapping-window repaints passed pixel checks on the console.' },
-  { date: '2026-11-25', label: '25 Nov 2026', title: 'Six hardware threads stay up', description: 'Tiger completed a two-hour run with all six Xenon threads active and all 13 Ethernet checksum checks passing.' },
-  { date: '2026-11-30', label: '30 Nov 2026', title: 'XenosTestBench passes 27 tests', description: 'The on-console app passed its full 27-test run, including a moving-texture comparison.' },
-];
+const timeline = await getProjectMilestones('osx360');
 ---
 <div class="xbox-page">
   <section class="xbox-hero">
@@ -74,16 +72,29 @@ const timeline = [
             <p>{driverWarning}</p>
           </aside>
           <div class="actions">
-            <a class="button button--mint" href="#hardware-support">Hardware support</a>
-            <a class="button button--outline" href="#xenostestbench">Explore XenosTestBench</a>
-            <a class="button button--outline" href="#timeline">Development timeline</a>
-            <a class="button button--outline" href="#faq">FAQ</a>
+            <a class="button button--mint" href="#timeline">See development progress</a>
+            <a class="button button--outline" href="#tools">Explore the tools</a>
           </div>
+          <LatestMilestone entry={timeline[0]} />
         </div>
         <XenosArtwork />
       </div>
     </div>
   </section>
+  <nav class="xbox-jump" aria-label="Xbox 360 project sections">
+    <div class="wrap">
+      <a href="#timeline">Development progress</a>
+      <a href="#hardware-support">Hardware support</a>
+      <a href="#tools">Tools for the port</a>
+      <a href="#xenostestbench">XenosTestBench demo</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </nav>
+  <DevelopmentTimeline
+    entries={timeline}
+    next={project.data.next}
+    intro="From booting Tiger to testing graphics and the rest of the console on real hardware."
+  />
   <section class="wrap support-overview" id="hardware-support" aria-labelledby="support-title">
     <h2 id="support-title">Hardware support overview</h2>
     <p class="lead">Status reflects documented tests under Mac OS X Tiger on the Xbox 360. Results apply to the hardware and configurations tested.</p>
@@ -126,10 +137,7 @@ const timeline = [
       ))}
     </div>
   </section>
-  <DevelopmentTimeline
-    entries={timeline}
-    next="The indexed-quad GPU test has passed host checks and is ready for its first Xbox run. Native desktop acceleration and broader OpenGL support are longer-term goals."
-  />
+  <XboxTools />
   <section class="bench" id="xenostestbench" aria-labelledby="bench-title">
     <div class="wrap bench-inner">
       <div class="bench-intro">
@@ -164,7 +172,7 @@ const timeline = [
     </details>
     <details>
       <summary>What still needs work?</summary>
-      <p>Native desktop graphics acceleration and broader OpenGL support are still in development. Quartz Extreme remains disabled. Direct installation from DVD to a USB SSD and broader USB support, including hubs and hotplug, are also open. <a class="text-link" href="#timeline">See what’s planned next</a>.</p>
+      <p>Desktop graphics acceleration has passed a controlled trial. Broader desktop support and OpenGL are still in development, and Quartz Extreme remains disabled by default. Direct installation from DVD to a USB SSD, USB hubs and hotplug are also open. <a class="text-link" href="#timeline">See what’s planned next</a>.</p>
     </details>
   </section>
   <section class="wrap project-source" aria-labelledby="source-title">
