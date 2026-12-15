@@ -29,16 +29,16 @@ const support = [
     status: 'experimental',
     title: 'Experimental',
     items: [
-      ['Multicore CPU', 'All six Xenon hardware threads ran in Tiger with the experimental SMP profile enabled. It is off by default.'],
-      ['Xenos GPU', 'On-console rendering and a controlled accelerated desktop trial have passed. Experimental page flips are off by default.'],
-      ['Audio driver', 'Playback restart works, but the first part of the audio after silence can still be lost.'],
+      ['Multicore CPU', 'Three processors, one on each core, are the default boot since 14 December 2026. More processors still stop the console after minutes to hours.'],
+      ['Xenos GPU', 'The GPU drivers load in the default boot. The GPU-drawn desktop is switched on for a session, and OpenGL for applications is in test.'],
+      ['Audio driver', 'The new XenonAudio is the default since 13 December 2026. A sound as the first of a boot is not tested yet.'],
     ],
   },
   {
     status: 'open',
     title: 'Still needs work',
     items: [
-      ['Accelerated desktop', 'The accelerated trial covers measured scenes with manually loaded drivers. Quartz Extreme remains disabled by default, and broader OpenGL support is still open.'],
+      ['Accelerated desktop', 'The GPU-drawn desktop is not on by default. A game’s OpenGL window on it stays empty, and OpenGL for applications is in test on development branches.'],
       ['Direct USB installation', 'Tiger’s installer can see and format the USB SSD. Installing directly from DVD to that SSD remains open.'],
       ['Broader USB support', 'Hubs, periodic transfers, UAS and hotplug remain outside the implemented OpenBIOS USB 2.0 path.'],
     ],
@@ -48,7 +48,7 @@ const milestones = [
   { art: 'hdmi', title: 'Native HDMI', result: '720p and 1080p', description: 'Paired OpenBIOS and driver changes switched the physical output between both modes. A TV confirmed each timing, with iTunes audio audible in both.' },
   { art: 'ethernet', title: 'Ethernet', result: '72 MiB over SSH', description: 'After fixing transmit-ring wraparound, an Xbox 360 Slim completed the transfer while answering all 185 concurrent pings.' },
   { art: 'storage', title: 'USB storage', result: 'Tiger boots from an SSD', description: 'OpenBIOS booted an existing Tiger system from a USB SSD. On the tested console, USB 2.0 negotiated a 480 Mbit/s link.' },
-  { art: 'audio', title: 'Audio', result: 'Reliable playback restart', description: 'XenonAudio now restarts DMA and reports the actual playback position, fixing repeated audio at the end of playback. A short delay after silence is still under investigation.' },
+  { art: 'audio', title: 'Audio', result: 'Reliable playback restart', description: 'XenonAudio now restarts DMA and reports the actual playback position, fixing repeated audio at the end of playback. Since 13 December 2026, the new driver in the default boot played five of five test sentences whole and clean.' },
   { art: 'xenos', title: 'Xenos graphics', result: 'Pixel-checked rendering', description: 'On-console tests cover triangles, textures, filtering and render-to-texture. Full desktop acceleration is still in progress.' },
 ];
 const benchSteps = [
@@ -164,7 +164,7 @@ const timeline = await getProjectMilestones('osx360');
     </details>
     <details>
       <summary>What hardware works?</summary>
-      <p>The tested setup supports 720p and 1080p HDMI output with audio, wired Ethernet, booting from a directly attached USB SSD, and USB keyboard input. Six-thread CPU support and Xenos rendering are experimental. <a class="text-link" href="#hardware-support">See the hardware support overview</a>.</p>
+      <p>The tested setup supports 720p and 1080p HDMI output with audio, wired Ethernet, booting from a directly attached USB SSD, and USB keyboard input. Three processors are the default. More processors and Xenos rendering are experimental. <a class="text-link" href="#hardware-support">See the hardware support overview</a>.</p>
     </details>
     <details>
       <summary>How do I try the XenosTestBench demo?</summary>
@@ -172,7 +172,7 @@ const timeline = await getProjectMilestones('osx360');
     </details>
     <details>
       <summary>What still needs work?</summary>
-      <p>Desktop graphics acceleration has passed a controlled trial. Broader desktop support and OpenGL are still in development, and Quartz Extreme remains disabled by default. Direct installation from DVD to a USB SSD, USB hubs and hotplug are also open. <a class="text-link" href="#timeline">See what’s planned next</a>.</p>
+      <p>The GPU drivers load by default, but the GPU-drawn desktop is switched on per session and OpenGL for applications is in test. Running more than three processors is open. Direct installation from DVD to a USB SSD, USB hubs and hotplug are also open. <a class="text-link" href="#timeline">See what’s planned next</a>.</p>
     </details>
   </section>
   <section class="wrap project-source" aria-labelledby="source-title">
