@@ -2,6 +2,8 @@
 
 This repository hosts [blub3.com](https://blub3.com/). The default branch is `main`. The stack is Astro 7, TypeScript, CSS, and Markdown on Node.js 22.23.4, pinned in [.nvmrc](.nvmrc). GitHub Actions builds the static site and deploys `main` to GitHub Pages.
 
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before updating the site. It shows where to edit project information and how to add milestones, screenshots, open work, and Xbox tools. It also covers Impressum updates and how to preview changes.
+
 ## Setup on a fresh machine
 
 1. Install Git, GitHub CLI, and nvm. Use a shell that supports nvm, such as Bash or Zsh on macOS, Linux, or Windows through WSL. [Git](https://git-scm.com/install/) · [GitHub CLI](https://cli.github.com/) · [nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
