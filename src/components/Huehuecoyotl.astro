@@ -19,7 +19,8 @@ interface Props {
   project: CollectionEntry<'projects'>;
 }
 const { project } = Astro.props;
-const manualUrl = 'https://github.com/blub3/huehuecoyotl/blob/docs/manual-3.1/docs/MANUAL.md';
+const manualUrl = 'https://github.com/blub3/huehuecoyotl/blob/main/docs/MANUAL.md';
+const { downloads } = project.data;
 const timeline = await getProjectMilestones('huehuecoyotl');
 const features = [
   { section: 'archives', title: 'Play straight from archives', description: 'Scan and play videos, albums and audiobooks inside ZIP, tar, stored RAR and 7z. Supported split sets appear as one archive.' },
@@ -65,10 +66,10 @@ const highlights = [
         <h1>{project.data.title}</h1>
         <p class="hue-tagline">Your media. Center stage.</p>
         <p class="lead">{project.data.summary}</p>
-        <p class="hue-version">Version 3.1.0 · Linux and Windows</p>
+        {downloads && <p class="hue-version">Version {downloads.version} · Linux and Windows</p>}
         <div class="hue-actions">
-          <a class="button button--warm" href="#timeline">See development progress</a>
-          <a class="button button--outline" href="#feature-overview">Explore the features</a>
+          {downloads && <a class="button button--warm" href="#downloads">Download</a>}
+          <a class="button button--outline" href="#timeline">See development progress</a>
           <a class="button button--outline" href={manualUrl}>Read the 3.1 manual</a>
         </div>
         <LatestMilestone entry={timeline[0]} />
@@ -85,6 +86,7 @@ const highlights = [
   </section>
   <nav class="hue-jump" aria-label="Huehuecoyotl features">
     <div class="wrap">
+      {downloads && <a href="#downloads">Downloads</a>}
       <a href="#timeline">Development progress</a>
       <a href="#feature-overview">Feature overview</a>
       <a href="#highlights">Highlights</a>
@@ -99,6 +101,27 @@ const highlights = [
       <a href="#faq">FAQ</a>
     </div>
   </nav>
+  {downloads && (
+    <section class="wrap hue-downloads" id="downloads" aria-labelledby="hue-downloads-title">
+      <h2 id="hue-downloads-title">Download Huehuecoyotl {downloads.version}</h2>
+      <div class="hue-download-grid">
+        <article>
+          <h3>Windows</h3>
+          <p>Unsigned portable ZIP for 64-bit Windows 10 version 2004 or later and Windows 11.</p>
+          <a class="button button--outline" href={downloads.windows}>Download Windows ZIP</a>
+        </article>
+        <article>
+          <h3>Linux</h3>
+          <p>Flatpak bundle. Music playback uses PipeWire for audio output.</p>
+          <a class="button button--outline" href={downloads.linux}>Download Linux Flatpak</a>
+        </article>
+      </div>
+      <ul class="link-row">
+        <li><a href={`${manualUrl}#3-install`}>Installation instructions</a></li>
+        <li><a href={downloads.releaseNotes}>Release notes and checksums</a></li>
+      </ul>
+    </section>
+  )}
   <DevelopmentTimeline
     entries={timeline}
     next={project.data.next}
@@ -133,7 +156,7 @@ const highlights = [
     </div>
   </section>
   <HuehuecoyotlFeatures />
-  <div class="hue-feature-index feature-tint"><HuehuecoyotlFaq manualUrl={manualUrl} /></div>
+  <div class="hue-feature-index feature-tint"><HuehuecoyotlFaq manualUrl={manualUrl} hasDownloads={Boolean(downloads)} /></div>
   <div class="wrap credits" id="credits"><MediaCredits /></div>
   <HueScreenshotLightbox />
 </div>

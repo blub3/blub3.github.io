@@ -23,6 +23,12 @@ const projects = defineCollection({
     repositories: z.array(link).default([]),
     docs: link.optional(),
     releases: link.optional(),
+    downloads: z.object({
+      version: text,
+      windows: z.url({ protocol: /^https$/ }),
+      linux: z.url({ protocol: /^https$/ }),
+      releaseNotes: z.url({ protocol: /^https$/ }),
+    }).optional(),
     next: z.array(z.object({ title: text, description: text })).default([]),
   }),
 });

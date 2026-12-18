@@ -9,7 +9,14 @@ featuredOrder: 1
 images:
   - src: ../../assets/huehuecoyotl/meridian/home-library.png
     alt: Huehuecoyotl Home with items in progress, recently added titles and albums
+downloads:
+  version: 3.1.0
+  windows: https://github.com/blub3/huehuecoyotl/releases/download/v3.1.0/Huehuecoyotl-3.1.0-windows-x64.zip
+  linux: https://github.com/blub3/huehuecoyotl/releases/download/v3.1.0/io.github.blub3.Huehuecoyotl.flatpak
+  releaseNotes: https://github.com/blub3/huehuecoyotl/releases/tag/v3.1.0
 next:
+  - title: Review the native macOS app
+    description: The macOS development builds are being tested while the pull request is open.
   - title: Sign the Windows package
     description: The portable Windows ZIP is unsigned. Package signing remains open.
 ---

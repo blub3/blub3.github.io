@@ -6,5 +6,5 @@ summary: "A single share could hold several typed folders, with batch setup and 
 status: "Shipped in 2.8"
 source:
   label: "Read about network shares"
-  url: https://github.com/blub3/huehuecoyotl/blob/docs/manual-3.1/docs/MANUAL.md
+  url: https://github.com/blub3/huehuecoyotl/blob/main/docs/MANUAL.md#a-network-share
 ---

@@ -6,5 +6,5 @@ summary: "A dedicated library and player added chapter navigation, progress acro
 status: "Shipped in 2.5"
 source:
   label: "Read about audiobooks"
-  url: https://github.com/blub3/huehuecoyotl/blob/docs/manual-3.1/docs/MANUAL.md
+  url: https://github.com/blub3/huehuecoyotl/blob/main/docs/MANUAL.md#10-audiobooks
 ---
