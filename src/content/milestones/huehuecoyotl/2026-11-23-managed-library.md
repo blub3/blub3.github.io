@@ -6,7 +6,7 @@ summary: "Preview names and tags, then import organized copies to a folder you c
 status: "Shipped in 3.0"
 source:
   label: "Read about the managed library"
-  url: https://github.com/blub3/huehuecoyotl/blob/docs/manual-3.1/docs/MANUAL.md
+  url: https://github.com/blub3/huehuecoyotl/blob/main/docs/MANUAL.md#13-your-library-named-and-tagged-copies
 ---
 
 Manual imports and watched folders use the same managed-library workflow.

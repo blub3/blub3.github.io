@@ -9,7 +9,7 @@ The portfolio is an Astro site. Add routine updates as Markdown content. The sit
 | Huehuecoyotl development milestone | `src/content/milestones/huehuecoyotl/` |
 | Mac OS X on Xbox 360 development milestone | `src/content/milestones/osx360/` |
 | Xbox tool such as XenonStats | `src/content/xbox-tools/` |
-| Project summary, catalog image, or open work | `src/content/projects/huehuecoyotl.md` or `src/content/projects/osx360.md` |
+| Project summary, catalog image, open work, or Huehuecoyotl downloads | `src/content/projects/huehuecoyotl.md` or `src/content/projects/osx360.md` |
 | Huehuecoyotl features and FAQ | `src/components/HuehuecoyotlFeatures.astro` and `src/components/HuehuecoyotlFaq.astro` |
 | Huehuecoyotl hero, version, or gallery | `src/components/Huehuecoyotl.astro` |
 | Xbox hardware support and FAQ | `src/components/XboxProject.astro` |
@@ -45,7 +45,7 @@ source:
 - Use a status the evidence supports, such as **Shipped in 3.1**, **Console-tested · experimental**, or **Host-tested only**. A merge alone shows that code landed. State separately where it ran and whether it is part of the default configuration.
 - Entries sort newest first by `date`. If several share a date, a lower `order` appears first. The default is `100`. The first three entries stay visible in the rail, and the rest appear under **Earlier milestones**.
 - Add `draft: true` to keep an entry out of the generated site. Remove it when the entry is ready to preview and publish.
-- Use a commit, pull request, test report or documentation link as the source. Keep GitHub release pages, release archives, and download links out of the project updates for now.
+- Use a commit, pull request, test report or documentation link as the source. Keep approved Huehuecoyotl download links in the project's `downloads` block. Check the Windows ZIP and Linux Flatpak against the release's SHA-256 checksums before changing those links.
 
 ### Add an optional milestone image
 
