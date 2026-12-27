@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/vblub/vblub.png';
+import '../styles/vblub-artwork.css';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+<div class:list={['v-visual-stage', { 'v-visual-stage--compact': compact }]} aria-hidden={compact ? 'true' : undefined}>
+  <div class="v-orbit v-orbit-one"></div>
+  <div class="v-orbit v-orbit-two"></div>
+  <div class="v-transfer"><span>PowerPC guest</span><span>Modern host</span></div>
+  <div class="v-architecture">
+    <div class="v-arch-node">
+      <span class="v-mac-art v-art-mdd" aria-hidden="true"></span>
+      <strong>Power Mac G4</strong>
+      <small>Original architecture</small>
+    </div>
+    <span class="v-arch-wire" aria-hidden="true"></span>
+    <div class="v-emulator"><Image src={logo} width={512} alt={compact ? '' : 'The vBlub logo, a blue water droplet containing a processor'} /></div>
+    <span class="v-arch-wire" aria-hidden="true"></span>
+    <div class="v-arch-node">
+      <span class="host-chip" aria-hidden="true"><b>x86</b><small>64</small></span>
+      <strong>Host CPU + GPU</strong>
+      <small>Translation + Vulkan</small>
+    </div>
+  </div>
+  <div class="v-guest-strip"><span>Mac OS 9</span><span>Mac OS X</span><span>Virtual disks</span></div>
+</div>

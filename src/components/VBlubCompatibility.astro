@@ -1,0 +1,149 @@
+---
+const guests = [
+  {
+    id: 'leopard',
+    name: 'Leopard',
+    version: '10.5',
+    title: 'Mac OS X Leopard',
+    scope: 'Guest-tested · Intel Mac and Linux PC',
+    description: 'Installed from disc, booted to the desktop and used with Radeon 9700 3D acceleration. Sleep, wake, restart, shutdown and networking have been exercised.',
+    tags: ['Desktop', 'Radeon 9700', 'Networking', 'Sleep & wake'],
+    value: '400',
+    total: '/400',
+    metric: 'Successful desktop starts',
+    detail: 'One emulated processor in an overnight Linux host test.',
+  },
+  {
+    id: 'tiger',
+    name: 'Tiger',
+    version: '10.4',
+    title: 'Mac OS X Tiger',
+    scope: 'Guest-tested · Linux PC',
+    description: 'Tiger installed and reached its desktop, including with the Radeon 9700. The updated 10.4.11 installation also booted with the simple graphics card.',
+    tags: ['Desktop', 'Radeon 9700', 'Quartz Extreme', 'Core Image'],
+    value: '10.4',
+    metric: 'Tiger desktop reached',
+    detail: 'Compatibility is still being developed and tested.',
+  },
+  {
+    id: 'jaguar',
+    name: 'Jaguar',
+    version: '10.2',
+    title: 'Mac OS X Jaguar',
+    scope: 'Guest-tested · Linux PC',
+    description: 'Jaguar 10.2 and 10.2.6 installed from their discs. The Radeon 9700 configuration showed the 10.2.6 desktop and Chess; the Radeon 9000 Pro desktop was compared with it.',
+    tags: ['Installer', 'Desktop', 'Radeon 9700', 'Radeon 9000 Pro'],
+    value: '10.2.6',
+    metric: 'Jaguar desktop verified',
+    detail: 'The compatibility tests cover the installation and selected desktop applications.',
+  },
+  {
+    id: 'os922',
+    name: 'Mac OS',
+    version: '9.2.2',
+    title: 'Mac OS 9.2.2',
+    scope: 'Guest-tested · Intel Mac and Linux PC',
+    description: 'The classic desktop, networking and Radeon 9000 Pro graphics have been tested. Quake III Arena was played on this guest and the repaired menu and intro were verified by hand.',
+    tags: ['Classic desktop', 'Radeon 9000 Pro', 'Networking', 'Selected 3D games'],
+    value: '200',
+    total: '/200',
+    metric: 'Successful desktop starts',
+    detail: 'One emulated processor in an overnight Linux host test; half with a shared folder.',
+  },
+  {
+    id: 'os91',
+    name: 'Mac OS',
+    version: '9.1',
+    title: 'Mac OS 9.1',
+    scope: 'Guest-tested · Intel Mac and Linux PC',
+    description: 'Installed from disc and booted from the emulated disk using the older G4 7400 processor. Subsequent testing reached the desktop on Linux and loaded a network page.',
+    tags: ['Classic desktop', 'G4 7400', 'Networking'],
+    value: '7400',
+    metric: 'G4 processor type',
+    detail: 'Mac OS 9.1 needs the older processor model; broader device tests remain open.',
+  },
+];
+const hosts = [
+  { title: 'Linux x86-64', description: 'Guests tested on a physical Linux PC.' },
+  { title: 'Intel macOS', description: 'Guests and UI tested on an Intel Mac.' },
+  { title: 'Windows x86-64', description: 'Automated tests; guest sessions pending.', pending: true },
+];
+---
+<section class="wrap v-section" id="compatibility" aria-labelledby="compatibility-title" data-vblub-guests>
+  <div class="v-heading">
+    <div>
+      <p class="label">Tested guests</p>
+      <h2 id="compatibility-title">Five systems. One emulator.</h2>
+      <p class="lead">A Power Mac G4 is the first emulated machine. Choose a guest to explore the latest verified results.</p>
+    </div>
+    <p class="v-date">Test records · <time datetime="2026-12-27">27 Dec 2026</time></p>
+  </div>
+  <div class="guest-picker" role="tablist" aria-label="Guest operating system" hidden>
+    {guests.map(({ id, name, version }, index) => (
+      <button type="button" role="tab" id={`guest-${id}`} aria-controls={`guest-panel-${id}`} aria-selected={index === 0} tabindex={index === 0 ? 0 : -1}>
+        {name} <small>{version}</small>
+      </button>
+    ))}
+  </div>
+  {guests.map(({ id, title, scope, description, tags, value, total, metric, detail }) => (
+    <div class="guest-result" id={`guest-panel-${id}`}>
+      <div class="guest-overview">
+        <p class="guest-scope"><span class="status-dot" aria-hidden="true"></span>{scope}</p>
+        <h3 id={`guest-title-${id}`}>{title}</h3>
+        <p class="guest-description">{description}</p>
+        <div class="guest-tags">{tags.map((tag) => <span>{tag}</span>)}</div>
+      </div>
+      <div class="guest-metric">
+        <p class="guest-value">{value}{total && <span>{total}</span>}</p>
+        <strong class="guest-metric-label">{metric}</strong>
+        <p class="guest-metric-detail">{detail}</p>
+      </div>
+    </div>
+  ))}
+  <div class="host-matrix">
+    {hosts.map(({ title, description, pending }) => (
+      <div>
+        <p><span class:list={['status-dot', { 'status-dot--amber': pending }]} aria-hidden="true"></span><strong>{title}</strong></p>
+        <small>{description}</small>
+      </div>
+    ))}
+  </div>
+</section>
+<script>
+  for (const section of document.querySelectorAll<HTMLElement>('[data-vblub-guests]')) {
+    const picker = section.querySelector<HTMLElement>('.guest-picker')!;
+    const tabs = Array.from(picker.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')!)!);
+
+    function showGuest(index: number) {
+      tabs.forEach((tab, tabIndex) => {
+        const selected = index === tabIndex;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        panels[tabIndex].hidden = !selected;
+      });
+    }
+
+    tabs.forEach((tab, index) => {
+      panels[index].setAttribute('role', 'tabpanel');
+      panels[index].setAttribute('aria-labelledby', tab.id);
+      panels[index].tabIndex = 0;
+      tab.addEventListener('click', () => showGuest(index));
+      tab.addEventListener('keydown', (event) => {
+        const navigation: Partial<Record<string, number>> = {
+          ArrowRight: (index + 1) % tabs.length,
+          ArrowLeft: (index + tabs.length - 1) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1,
+        };
+        const next = navigation[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        showGuest(next);
+        tabs[next].focus();
+      });
+    });
+    showGuest(0);
+    picker.hidden = false;
+  }
+</script>

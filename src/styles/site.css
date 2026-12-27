@@ -56,7 +56,7 @@ h3 { font-size: clamp(1.35rem, 2.5vw, 2rem); }
 .project-section { border-top: 1px solid var(--line); padding-block: 2.05rem 4.4rem; }
 .section-head { margin-bottom: 1.45rem; }
 .section-head a { flex: none; }
-.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35rem; }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.35rem; }
 .project-card { position: relative; display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: 1rem; background: white; overflow: hidden; }
 .project-card:focus-within, .project-card:hover { border-color: var(--green); }
 .project-card:focus-within { outline: 3px solid var(--green); outline-offset: 4px; }
@@ -129,6 +129,9 @@ figcaption { margin-top: .6rem; color: var(--muted); font-size: .875rem; }
 .chip { display: grid; place-content: center; gap: .15rem; width: 43%; max-width: 12.5rem; aspect-ratio: 1.41; border: 1px solid #a7d4a6; border-radius: 7%; background: linear-gradient(135deg,#294f36,#0c2117 70%); box-shadow: 0 13px 28px #05160cba, inset 0 0 0 5px #ffffff12, 0 0 0 10px #10261aaa; text-align: center; transform: rotate(-9deg); }
 .chip span { color: #d3f9b8; font: 750 clamp(1rem, 3vw, 2rem)/1 var(--mono); letter-spacing: .095em; }
 .chip small { color: #b9d6bc; font-family: var(--mono); font-size: .75rem; letter-spacing: .2em; }
+.project-art .chip { width: 52%; }
+.project-art .chip span { font-size: clamp(1rem, 2.25vw, 2rem); white-space: nowrap; }
+.project-art .chip small { font-size: clamp(.6rem, 1vw, .75rem); letter-spacing: .13em; }
 .milestone-grid article { border-top: 2px solid #a9c0ad; padding-top: 1rem; }
 .milestone-grid h3 { font: 700 .9rem/1.4 var(--mono); color: var(--green); letter-spacing: .02em; }
 .result { margin-block: .5rem .55rem; font-size: clamp(1.35rem, 2.6vw, 2rem); font-weight: 750; line-height: 1.14; letter-spacing: -.035em; }

@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import XenosArtwork from './XenosArtwork.astro';
+import VBlubArtwork from './VBlubArtwork.astro';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -17,6 +18,7 @@ const cover = images[0];
     </div>
   )}
   {slug === 'osx360' && <div class="project-art"><XenosArtwork /></div>}
+  {slug === 'vblub' && <div class="project-art"><VBlubArtwork compact /></div>}
   <div class="project-card-copy">
     {category && <p class="label">{category}</p>}
     <h3><a class="card-link" href={`/projects/${slug}/`}>{title}</a></h3>

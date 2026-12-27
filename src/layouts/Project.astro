@@ -4,6 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 import Site from './Site.astro';
 import Huehuecoyotl from '../components/Huehuecoyotl.astro';
 import XboxProject from '../components/XboxProject.astro';
+import VBlub from '../components/VBlub.astro';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -12,7 +13,7 @@ const { project } = Astro.props;
 const { title, summary, slug, status, images, repositories, docs, releases } = project.data;
 ---
 <Site title={title} description={summary}>
-  {slug === 'huehuecoyotl' ? <Huehuecoyotl project={project} /> : slug === 'osx360' ? <XboxProject project={project} /> : (
+  {slug === 'huehuecoyotl' ? <Huehuecoyotl project={project} /> : slug === 'osx360' ? <XboxProject project={project} /> : slug === 'vblub' ? <VBlub project={project} /> : (
     <article class="wrap simple-page project-article">
       <a class="back-link" href="/projects/">All projects</a>
       <p class="label">{status}</p>
