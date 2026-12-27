@@ -66,7 +66,10 @@ const highlights = [
         <h1>{project.data.title}</h1>
         <p class="hue-tagline">Your media. Center stage.</p>
         <p class="lead">{project.data.summary}</p>
-        {downloads && <p class="hue-version">Version {downloads.version} · Linux and Windows</p>}
+        <p class="hue-version">
+          {downloads && <>Stable {downloads.version} · Linux and Windows<br /></>}
+          macOS 3.2 beta 8 · Public prerelease
+        </p>
         <div class="hue-actions">
           {downloads && <a class="button button--warm" href="#downloads">Download</a>}
           <a class="button button--outline" href="#timeline">See development progress</a>

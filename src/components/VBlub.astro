@@ -15,10 +15,10 @@ interface Props {
 const { project } = Astro.props;
 const timeline = await getProjectMilestones('vblub');
 const features = [
-  { mark: 'PPC', title: 'PowerPC execution', description: 'G4 instructions translated to x86-64, with a reference interpreter and AltiVec. Two concurrent processors remain experimental.' },
+  { mark: 'PPC', title: 'PowerPC execution', description: 'G4 instructions translated to x86-64, with a reference interpreter and AltiVec. Two concurrent processors have been tested in Leopard and remain experimental.' },
   { mark: '3D', title: 'Radeon graphics', description: 'Radeon 9700 and 9000 Pro emulation rendered through Vulkan, using the guest’s graphics driver. Desktop and selected 3D applications tested.' },
   { mark: 'NET', title: 'Guest networking', description: 'Closed by default. Allow internet access, networks between guests, port forwarding and simulated slower connections as needed.' },
-  { mark: 'I/O', title: 'Disk and device access', description: 'Growing disks, image copies and shared folders. Physical disk access and USB device handover are under development.' },
+  { mark: 'I/O', title: 'Disk and device access', description: 'Growing disks, image copies and read-only shared folders. Physical USB handover has been tested on hosts, and guest USB access and writable folders are still in development.' },
   { mark: 'CLI', title: 'Local control', description: 'Manage machines from the command line, integrate through the local API, or enable password-protected local VNC.' },
   { mark: 'MCP', title: 'AI assistants', description: 'Let an MCP-capable assistant see a guest, interact with it or manage snapshots, with permissions per machine and an activity log. Test client verified; real assistant trials pending.', assistant: true },
 ];
