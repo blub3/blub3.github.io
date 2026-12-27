@@ -69,8 +69,7 @@ h3 { font-size: clamp(1.35rem, 2.5vw, 2rem); }
 .card-link { text-decoration: none; }
 .card-link:hover { text-decoration: underline; }
 .card-link::after { position: absolute; inset: 0; content: ""; }
-.cover-credit, .media-credits { color: var(--muted); font-size: .875rem; }
-.cover-credit { margin-top: 1rem; }
+.media-credits { color: var(--muted); font-size: .875rem; }
 .catalog { margin-top: 2rem; }
 .simple-page { padding-block: clamp(3rem, 7.5vw, 7rem); }
 .simple-page .measure { margin-block: 1.25rem; }
