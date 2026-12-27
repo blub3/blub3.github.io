@@ -1,5 +1,5 @@
 .xbox-tools { padding-block: clamp(2.8rem, 7vw, 5rem); background: #e8eee7; border-top: 1px solid #c8d6ca; scroll-margin-block-start: 1rem; }
-.xbox-tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1.15rem; margin-top: 1.35rem; }
+.xbox-tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); align-items: start; gap: 1.15rem; margin-top: 1.35rem; }
 .xbox-tool { overflow: clip; border: 1px solid var(--line); border-radius: .78rem; background: white; scroll-margin-block-start: 1rem; }
 .xbox-tool-art { display: grid; place-items: center; aspect-ratio: 2.45; overflow: clip; background: #171d29; }
 .xbox-tool-art img { width: 100%; height: 100%; object-fit: contain; }
