@@ -36,8 +36,8 @@ const support: SupportGroup[] = [
     status: 'experimental',
     title: 'Experimental',
     items: [
-      ['Multicore CPU', 'Three processors, one on each core, are the default boot since 14 December 2026. More processors still stop the console after minutes to hours.'],
-      ['Xenos GPU', 'The GPU drivers load in the default boot. The GPU-drawn desktop is switched on for a session, and OpenGL for applications is in test.'],
+      ['Multicore CPU', 'The corrected three-processor default boot passed on 26 December 2026. More processors still stop the console after minutes to hours.', 'osx360/2026-12-26-default-boot'],
+      ['Xenos GPU', 'The kernel full-screen path is in main but off by default. Quake 3 gameplay was tested with an experimental renderer, and the GPU-drawn desktop remains switched on per session.', 'osx360/2026-12-27-fullscreen-merge'],
       ['Audio driver', 'The new XenonAudio is the default since 13 December 2026. A sound as the first of a boot is not tested yet.'],
       [
         'Wireless Xbox 360 controllers',
@@ -46,8 +46,8 @@ const support: SupportGroup[] = [
       ],
       [
         'AltiVec emulation',
-        'An opt-in Tiger test profile emulated 22 instruction forms that trap on the Xenon CPU. Over 889 seconds, it counted 32.2 million emulated instructions with zero reported mismatches. The default boot leaves emulation disabled.',
-        'osx360/2026-12-07-altivec-console-test',
+        'An earlier test counted 32.2 million emulated instructions with zero reported mismatches. The 22 emulated forms also matched the G5 reference on three processors. Text drawing became much slower when AltiVec was announced to applications. The default boot leaves emulation disabled.',
+        'osx360/2026-12-27-altivec-three-processors',
       ],
     ],
   },
@@ -198,7 +198,7 @@ const timeline = await getProjectMilestones('osx360');
     </details>
     <details>
       <summary>What still needs work?</summary>
-      <p>The GPU drivers load by default, but the GPU-drawn desktop is switched on per session and OpenGL for applications is in test. Running more than three processors is open. Direct installation from DVD to a USB SSD, USB hubs and hotplug are also open. <a class="text-link" href="#timeline">See what’s planned next</a>.</p>
+      <p>The kernel full-screen path is merged and disabled by default. The application OpenGL renderer and larger command ring remain experimental; OpenGL windows on the accelerated desktop still need work. Running more than three processors, direct installation from DVD to a USB SSD, USB hubs and hotplug are also open. <a class="text-link" href="#timeline">See what’s planned next</a>.</p>
     </details>
   </section>
   <section class="wrap project-source" aria-labelledby="source-title">

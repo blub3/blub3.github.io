@@ -15,8 +15,8 @@ downloads:
   linux: https://github.com/blub3/huehuecoyotl/releases/download/v3.1.0/io.github.blub3.Huehuecoyotl.flatpak
   releaseNotes: https://github.com/blub3/huehuecoyotl/releases/tag/v3.1.0
 next:
-  - title: Review the native macOS app
-    description: The macOS development builds are being tested while the pull request is open.
+  - title: Validate the macOS beta
+    description: Beta 8 passed Intel tests. Native Apple Silicon playback, live SMB, AirPlay receiver playback and HDR still need checking on this build. Notarization is also pending.
   - title: Sign the Windows package
     description: The portable Windows ZIP is unsigned. Package signing remains open.
 ---
