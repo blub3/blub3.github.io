@@ -48,7 +48,7 @@ source:
 - Use a status the evidence supports, such as **Shipped in 3.1**, **Console-tested · experimental**, or **Host-tested only**. A merge alone shows that code landed. State separately where it ran and whether it is part of the default configuration.
 - Entries sort newest first by `date`. If several share a date, a lower `order` appears first. The default is `100`. The first three entries stay visible in the rail, and the rest appear under **Earlier milestones**.
 - Add `draft: true` to keep an entry out of the generated site. Remove it when the entry is ready to preview and publish.
-- Use a commit, pull request, test report or documentation link as the source. Keep approved Huehuecoyotl download links in the project's `downloads` block. Check the Windows ZIP and Linux Flatpak against the release's SHA-256 checksums before changing those links.
+- Use a commit, pull request, test report or documentation link as the source. Keep approved Huehuecoyotl download links in the project's `downloads` block. Check the Windows ZIP, Linux Flatpak and macOS beta DMG against the release's SHA-256 checksums before changing those links. Update the macOS beta version, package, checksum, installation guide and release notes together in `downloads.macosBeta`.
 - While vBlub is private, verify its milestones through authorized repository access and omit the `source` block. Publish only owner-approved summaries and artwork. Keep private repository links, commit identifiers, private test logs and download links out of the public portfolio and its pull requests.
 
 ### Add an optional milestone image

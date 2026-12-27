@@ -21,6 +21,7 @@ interface Props {
 const { project } = Astro.props;
 const manualUrl = 'https://github.com/blub3/huehuecoyotl/blob/main/docs/MANUAL.md';
 const { downloads } = project.data;
+const macosBeta = downloads?.macosBeta;
 const timeline = await getProjectMilestones('huehuecoyotl');
 const features = [
   { section: 'archives', title: 'Play straight from archives', description: 'Scan and play videos, albums and audiobooks inside ZIP, tar, stored RAR and 7z. Supported split sets appear as one archive.' },
@@ -66,10 +67,10 @@ const highlights = [
         <h1>{project.data.title}</h1>
         <p class="hue-tagline">Your media. Center stage.</p>
         <p class="lead">{project.data.summary}</p>
-        <p class="hue-version">
-          {downloads && <>Stable {downloads.version} · Linux and Windows<br /></>}
-          macOS 3.2 beta 8 · Public prerelease
-        </p>
+        {downloads && <p class="hue-version">
+          Stable {downloads.version} · Linux and Windows
+          {macosBeta && <><br />macOS {macosBeta.version} · Public prerelease</>}
+        </p>}
         <div class="hue-actions">
           {downloads && <a class="button button--warm" href="#downloads">Download</a>}
           <a class="button button--outline" href="#timeline">See development progress</a>
@@ -106,23 +107,40 @@ const highlights = [
   </nav>
   {downloads && (
     <section class="wrap hue-downloads" id="downloads" aria-labelledby="hue-downloads-title">
-      <h2 id="hue-downloads-title">Download Huehuecoyotl {downloads.version}</h2>
+      <h2 id="hue-downloads-title">Download Huehuecoyotl</h2>
       <div class="hue-download-grid">
         <article>
           <h3>Windows</h3>
+          <span class="hue-download-version">Stable {downloads.version}</span>
           <p>Unsigned portable ZIP for 64-bit Windows 10 version 2004 or later and Windows 11.</p>
           <a class="button button--outline" href={downloads.windows}>Download Windows ZIP</a>
         </article>
         <article>
           <h3>Linux</h3>
+          <span class="hue-download-version">Stable {downloads.version}</span>
           <p>Flatpak bundle. Music playback uses PipeWire for audio output.</p>
           <a class="button button--outline" href={downloads.linux}>Download Linux Flatpak</a>
         </article>
+        {macosBeta && (
+          <article class="hue-download--beta" id="macos-download">
+            <h3>macOS</h3>
+            <span class="hue-download-version hue-download-version--beta">{macosBeta.version} · Prerelease</span>
+            <p>Universal DMG for Intel and Apple Silicon with macOS 13 Ventura or newer. Ad hoc signed, with Apple notarization pending.</p>
+            <a class="button button--outline" href={macosBeta.dmg}>Download macOS beta DMG</a>
+          </article>
+        )}
       </div>
       <ul class="link-row">
-        <li><a href={`${manualUrl}#3-install`}>Installation instructions</a></li>
-        <li><a href={downloads.releaseNotes}>Release notes and checksums</a></li>
+        <li><a href={`${manualUrl}#3-install`}>Windows and Linux installation instructions</a></li>
+        <li><a href={downloads.releaseNotes}>Stable release notes and checksums</a></li>
       </ul>
+      {macosBeta && (
+        <ul class="link-row hue-beta-links">
+          <li><a href={macosBeta.checksum}>macOS beta SHA-256 checksum</a></li>
+          <li><a href={macosBeta.installation}>macOS installation guide</a></li>
+          <li><a href={macosBeta.releaseNotes}>macOS beta release notes</a></li>
+        </ul>
+      )}
     </section>
   )}
   <DevelopmentTimeline
@@ -159,7 +177,7 @@ const highlights = [
     </div>
   </section>
   <HuehuecoyotlFeatures />
-  <div class="hue-feature-index feature-tint"><HuehuecoyotlFaq manualUrl={manualUrl} hasDownloads={Boolean(downloads)} /></div>
+  <div class="hue-feature-index feature-tint"><HuehuecoyotlFaq manualUrl={manualUrl} hasDownloads={Boolean(downloads)} hasMacosBeta={Boolean(macosBeta)} /></div>
   <div class="wrap credits" id="credits"><MediaCredits /></div>
   <HueScreenshotLightbox />
 </div>

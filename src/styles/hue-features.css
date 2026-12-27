@@ -24,6 +24,10 @@
 .hue-download-grid p { margin: .55rem 0 1rem; color: var(--muted); }
 .hue-download-grid .button { margin-top: auto; }
 .hue-downloads .button, .hue-downloads .link-row a { color: #513364; }
+.hue-download-version { margin-top: .65rem; padding: .2rem .48rem; border-radius: .3rem; background: #efe7f2; color: #513364; font: 650 .78rem/1.5 var(--mono); }
+.hue-download-grid .hue-download--beta { border-color: #c99a63; background: #fffaf3; }
+.hue-download-version--beta { background: #ffe6c3; color: #714116; }
+.hue-downloads .hue-beta-links { margin-top: .5rem; }
 
 .hue-showcase {
   max-width: 55rem;
