@@ -8,16 +8,19 @@ The portfolio is an Astro site. Add routine updates as Markdown content. The sit
 | --- | --- |
 | Huehuecoyotl development milestone | `src/content/milestones/huehuecoyotl/` |
 | Mac OS X on Xbox 360 development milestone | `src/content/milestones/osx360/` |
+| vBlub development milestone | `src/content/milestones/vblub/` |
 | Xbox tool such as XenonStats | `src/content/xbox-tools/` |
-| Project summary, catalog image, open work, or Huehuecoyotl downloads | `src/content/projects/huehuecoyotl.md` or `src/content/projects/osx360.md` |
+| Project summary, catalog image, open work, or Huehuecoyotl downloads | `src/content/projects/` |
 | Huehuecoyotl features and FAQ | `src/components/HuehuecoyotlFeatures.astro` and `src/components/HuehuecoyotlFaq.astro` |
 | Huehuecoyotl hero, version, or gallery | `src/components/Huehuecoyotl.astro` |
 | Xbox hardware support and FAQ | `src/components/XboxProject.astro` |
+| vBlub features, roadmap, and FAQ | `src/components/VBlub.astro` |
+| vBlub guest compatibility and host test results | `src/components/VBlubCompatibility.astro` |
 | Homepage or About | `src/pages/index.astro` or `src/pages/about.astro` |
 
 ## Add a milestone
 
-1. Find the strongest public evidence for the result. Start with the project's GitHub commits, merged pull requests, manual, or hardware test logs. Read the actual result and its limits, especially which hardware and profile were tested.
+1. Find the strongest evidence for the result. Start with the project's GitHub commits, merged pull requests, manual, or hardware test logs. Read the actual result and its limits, especially which hardware and profile were tested.
 2. Copy an existing milestone into a new file in the correct project folder. Use a short filename such as `2026-12-05-archives.md`. The `date` field controls the date shown and the order on the site.
 3. Edit the front matter and add any useful context below its closing `---`. The body accepts Markdown. A short **Problem**, **What worked**, or **Still open** paragraph is enough.
 
@@ -46,10 +49,11 @@ source:
 - Entries sort newest first by `date`. If several share a date, a lower `order` appears first. The default is `100`. The first three entries stay visible in the rail, and the rest appear under **Earlier milestones**.
 - Add `draft: true` to keep an entry out of the generated site. Remove it when the entry is ready to preview and publish.
 - Use a commit, pull request, test report or documentation link as the source. Keep approved Huehuecoyotl download links in the project's `downloads` block. Check the Windows ZIP and Linux Flatpak against the release's SHA-256 checksums before changing those links.
+- While vBlub is private, verify its milestones through authorized repository access and omit the `source` block. Publish only owner-approved summaries and artwork. Keep private repository links, commit identifiers, private test logs and download links out of the public portfolio and its pull requests.
 
 ### Add an optional milestone image
 
-Save an approved capture inside `src/assets/huehuecoyotl/` or `src/assets/osx360/`. Point to it with a relative path from the milestone Markdown file. The image block goes inside the front matter.
+Save an approved capture inside `src/assets/huehuecoyotl/`, `src/assets/osx360/`, or `src/assets/vblub/`. Point to it with a relative path from the milestone Markdown file. The image block goes inside the front matter.
 
 ```yaml
 image:
@@ -62,7 +66,7 @@ Use the actual capture and write alt text that describes what matters. Check the
 
 ## Update open work
 
-Edit the project's `next` list in `src/content/projects/`. Each item has a `title` and a short `description`. Remove completed items from the list and record their verified results as milestones. Update the hardware overview and FAQ when a test changes an existing support claim.
+Edit the project's `next` list in `src/content/projects/`. Each item has a `title` and a short `description`. Remove completed items from the list and record their verified results as milestones. Update the hardware overview, guest compatibility and FAQ when a test changes an existing support claim.
 
 ## Add or update an Xbox tool
 

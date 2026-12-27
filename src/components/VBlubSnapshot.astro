@@ -1,0 +1,52 @@
+<div class="snapshot-demo" aria-labelledby="snapshot-heading" data-vblub-snapshot>
+  <div class="snapshot-top"><h3 id="snapshot-heading">Snapshot walkthrough</h3><span>Interactive illustration</span></div>
+  <div class="snapshot-screen">
+    <div class="snapshot-machine">
+      <span class="v-mac-art v-art-mdd" aria-hidden="true"></span>
+      <div><strong>Leopard lab</strong><small>Power Mac G4 · 1 GB</small></div>
+      <span class="machine-dot" aria-hidden="true"></span>
+    </div>
+    <div class="snapshot-file">
+      <div class="file-icon" aria-hidden="true">▤</div>
+      <div><strong>Notes.txt</strong><small data-snapshot-file>Original contents</small></div>
+    </div>
+    <div class="snapshot-state"><span data-snapshot-state>Machine running</span><span data-snapshot-marker>No snapshot</span></div>
+  </div>
+  <div class="snapshot-steps">
+    <button type="button" data-snapshot-save disabled><b>1</b> Take snapshot</button>
+    <button type="button" data-snapshot-change disabled><b>2</b> Make changes</button>
+    <button type="button" data-snapshot-restore disabled><b>3</b> Restore</button>
+  </div>
+  <p class="snapshot-message" role="status" data-snapshot-message>Save a snapshot of the running example machine.</p>
+  <button type="button" class="reset-demo" data-snapshot-reset disabled>Reset walkthrough</button>
+</div>
+<script>
+  const snapshots = {
+    initial: ['Original contents', 'Machine running', 'No snapshot', 'Save a snapshot of the running example machine.'],
+    saved: ['Original contents', 'Machine running', 'Snapshot saved', 'The snapshot stores the machine state and the original disk contents.'],
+    changed: ['Edited after snapshot', 'Machine running', 'Snapshot available', 'The example file is now changed. Restore the earlier snapshot to get the original back.'],
+    restored: ['Original contents', 'Machine restored', 'Snapshot available', 'The previous disk contents and running state have been restored.'],
+  };
+
+  for (const demo of document.querySelectorAll<HTMLElement>('[data-vblub-snapshot]')) {
+    const save = demo.querySelector<HTMLButtonElement>('[data-snapshot-save]')!;
+    const change = demo.querySelector<HTMLButtonElement>('[data-snapshot-change]')!;
+    const restore = demo.querySelector<HTMLButtonElement>('[data-snapshot-restore]')!;
+    const reset = demo.querySelector<HTMLButtonElement>('[data-snapshot-reset]')!;
+    const fields = ['file', 'state', 'marker', 'message'].map((field) => demo.querySelector<HTMLElement>(`[data-snapshot-${field}]`)!);
+
+    function showSnapshot(state: keyof typeof snapshots) {
+      snapshots[state].forEach((value, index) => { fields[index].textContent = value; });
+      save.disabled = state !== 'initial';
+      change.disabled = state !== 'saved';
+      restore.disabled = state !== 'changed';
+      reset.disabled = state === 'initial';
+    }
+
+    save.addEventListener('click', () => { showSnapshot('saved'); change.focus(); });
+    change.addEventListener('click', () => { showSnapshot('changed'); restore.focus(); });
+    restore.addEventListener('click', () => { showSnapshot('restored'); reset.focus(); });
+    reset.addEventListener('click', () => { showSnapshot('initial'); save.focus(); });
+    showSnapshot('initial');
+  }
+</script>

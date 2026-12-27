@@ -34,7 +34,7 @@ const projects = defineCollection({
 });
 
 const milestones = defineCollection({
-  loader: glob({ base: './src/content/milestones', pattern: '{huehuecoyotl,osx360}/*.md' }),
+  loader: glob({ base: './src/content/milestones', pattern: '{huehuecoyotl,osx360,vblub}/*.md' }),
   schema: ({ image }) => z.object({
     date: z.iso.date(),
     label: text,
@@ -43,7 +43,7 @@ const milestones = defineCollection({
     status: text,
     order: z.number().int().nonnegative().default(100),
     draft: z.boolean().default(false),
-    source: z.object({ label: text, url: sourceUrl }),
+    source: z.object({ label: text, url: sourceUrl }).optional(),
     image: z.object({ src: image(), alt: text, caption: text }).optional(),
   }),
 });

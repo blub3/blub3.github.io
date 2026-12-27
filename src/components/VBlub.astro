@@ -1,0 +1,157 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import DevelopmentTimeline from './DevelopmentTimeline.astro';
+import LatestMilestone from './LatestMilestone.astro';
+import VBlubArtwork from './VBlubArtwork.astro';
+import VBlubCompatibility from './VBlubCompatibility.astro';
+import VBlubSnapshot from './VBlubSnapshot.astro';
+import { getProjectMilestones } from '../lib/milestones';
+import '../styles/vblub.css';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const timeline = await getProjectMilestones('vblub');
+const features = [
+  { mark: 'PPC', title: 'PowerPC execution', description: 'G4 instructions translated to x86-64, with a reference interpreter and AltiVec. Two concurrent processors remain experimental.' },
+  { mark: '3D', title: 'Radeon graphics', description: 'Radeon 9700 and 9000 Pro emulation rendered through Vulkan, using the guest’s graphics driver. Desktop and selected 3D applications tested.' },
+  { mark: 'NET', title: 'Guest networking', description: 'Closed by default. Allow internet access, networks between guests, port forwarding and simulated slower connections as needed.' },
+  { mark: 'I/O', title: 'Disk and device access', description: 'Growing disks, image copies and shared folders. Physical disk access and USB device handover are under development.' },
+  { mark: 'CLI', title: 'Local control', description: 'Manage machines from the command line, integrate through the local API, or enable password-protected local VNC.' },
+  { mark: 'MCP', title: 'AI assistants', description: 'Let an MCP-capable assistant see a guest, interact with it or manage snapshots, with permissions per machine and an activity log. Test client verified; real assistant trials pending.', assistant: true },
+];
+const models = [
+  { art: 'mdd', title: 'Power Mac G4', status: 'Version 1 · in development', description: 'Current architecture target.', current: true },
+  { art: 'cube', title: 'Power Mac G4 Cube', status: 'Version 2 · planned', description: 'Model-specific configuration.' },
+  { art: 'imac', title: 'iMac G3', status: 'Version 2 · planned', description: 'More PowerPC systems.' },
+  { art: 'g5', title: 'Power Mac G5', status: 'Version 2 · planned', description: 'New boards and processors.' },
+];
+const roadmap = [
+  { version: '1.0', title: 'G4 foundations', description: 'Guest compatibility, speed and host support.' },
+  { version: '2.0', title: 'Mac catalogue', description: 'G3, more G4 models, G5 and original configurations.' },
+  { version: '2.1–2.2', title: 'Guest tools and graphics', description: 'Clipboard, resolution and planned Voodoo cards.' },
+  { version: '2.5', title: 'Earlier PowerPC Macs', description: '601, 603 and 604 models with supplied ROMs.' },
+];
+const faq = [
+  { question: 'Can I download vBlub yet?', answer: 'vBlub is in active development and has no public release yet.' },
+  { question: 'Which hosts are supported?', answer: 'vBlub targets x86-64 Linux, Windows and Intel macOS. Guest sessions have been tested on Linux and Intel macOS. Windows has automated tests so far.' },
+  { question: 'Are Mac OS and graphics ROMs included?', answer: 'You supply installation media and any proprietary ROMs required by your selected configuration. The emulator code is licensed under Apache 2.0.' },
+  { question: 'Can an AI assistant use my machines?', answer: 'The optional MCP integration exposes controls you explicitly enable. The integration has been exercised by a test client; a real assistant session is planned.' },
+  { question: 'Can I emulate a G3 or G5 already?', answer: 'The first architecture target is Power Mac G4. Additional boards, processors and exact model configurations are planned for later versions.' },
+];
+---
+<div class="v-page">
+  <section class="v-hero">
+    <div class="wrap">
+      <a class="back-link" href="/projects/">All projects</a>
+      <div class="v-hero-grid">
+        <div class="v-intro">
+          <p class="label">PowerPC emulator &amp; machine manager</p>
+          <h1>{project.data.title}<span>.</span></h1>
+          <p class="v-tagline">PowerPC Macs<br />on modern hardware.</p>
+          <p class="lead">Run classic Mac software on modern x86-64 computers. Manage entire virtual machines, preserve their state, and explore the hardware of another era.</p>
+          <p class="v-status"><i aria-hidden="true"></i>In development · no public release yet</p>
+          <div class="actions">
+            <a class="button v-primary" href="#compatibility">Explore compatibility</a>
+            <a class="button button--outline" href="#timeline">See development progress</a>
+          </div>
+          <p class="v-hosts">Rust <span>·</span> Linux <span>·</span> Windows <span>·</span> Intel macOS</p>
+          <LatestMilestone entry={timeline[0]} />
+        </div>
+        <figure class="v-hero-visual">
+          <VBlubArtwork />
+          <figcaption>PowerPC instructions and Radeon graphics are emulated on modern host hardware.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <nav class="v-jump" aria-label="Project sections">
+    <div class="wrap">
+      <a href="#compatibility">Compatibility</a>
+      <a href="#machines">Machine manager</a>
+      <a href="#features">Features</a>
+      <a href="#timeline">Development progress</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </nav>
+
+  <VBlubCompatibility />
+
+  <section class="v-tint" id="machines" aria-labelledby="machines-title">
+    <div class="wrap v-section machine-grid">
+      <div class="machine-copy">
+        <p class="label">Machine management</p>
+        <h2 id="machines-title">Your own virtual Mac collection.</h2>
+        <p class="lead">Keep multiple machines running, pause or suspend them, clone a clean installation, and return to a saved state, including open applications.</p>
+        <dl class="manager-features">
+          <div><dt>Snapshots and templates</dt><dd>Save memory and disks together, reuse a base installation, or make a linked clone.</dd></div>
+          <div><dt>Networks and storage</dt><dd>Share folders, set up networks between guests, and use growing disk images.</dd></div>
+          <div><dt>Full screen and control</dt><dd>Switch between running machines, monitor activity, and manage them from the command line.</dd></div>
+        </dl>
+      </div>
+      <VBlubSnapshot />
+    </div>
+  </section>
+
+  <section class="wrap v-section" id="features" aria-labelledby="features-title">
+    <p class="label">Under the hood</p>
+    <h2 id="features-title">More than a boot screen.</h2>
+    <div class="v-features">
+      {features.map(({ mark, title, description, assistant }) => (
+        <article class:list={{ 'feature-ai': assistant }}>
+          <span class="feature-mark" aria-hidden="true">{mark}</span>
+          <h3>{title}</h3>
+          <p>{description}</p>
+          {assistant && <span class="ai-off"><i aria-hidden="true"></i>Off by default</span>}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <div class="v-progress">
+    <DevelopmentTimeline
+      entries={timeline}
+      next={project.data.next}
+      intro="From first boot to real 3D. Follow the breakthroughs, what they proved and where development is headed."
+    />
+  </div>
+
+  <section class="wrap v-section" id="roadmap" aria-labelledby="roadmap-title">
+    <p class="label">Roadmap</p>
+    <h2 id="roadmap-title">A growing collection of PowerPC Macs.</h2>
+    <p class="lead">The first target is a G4. Later versions are planned to model more of the original Mac hardware and offer period-appropriate configurations.</p>
+    <div class="v-catalog">
+      {models.map(({ art, title, status, description, current }) => (
+        <article>
+          <span class:list={['v-mac-art', `v-art-${art}`]} aria-hidden="true"></span>
+          <div>
+            <p class:list={['catalog-status', { current }]}>{status}</p>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="roadmap-steps">
+      {roadmap.map(({ version, title, description }) => (
+        <div><span>{version}</span><strong>{title}</strong><p>{description}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="v-tint" id="faq" aria-labelledby="faq-title">
+    <div class="wrap v-section v-faq">
+      <div><p class="label">Before you try vBlub</p><h2 id="faq-title">Frequently asked questions.</h2></div>
+      <div class="faq-list">
+        {faq.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+      </div>
+    </div>
+  </section>
+  <div class="wrap v-source">
+    <p>vBlub is an independent project. Mac OS, Power Mac and Radeon are trademarks of their respective owners.</p>
+    <p>vBlub logo and Mac illustrations created for the project by blub3.</p>
+  </div>
+</div>
