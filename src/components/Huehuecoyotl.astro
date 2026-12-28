@@ -12,7 +12,7 @@ import DevelopmentTimeline from './DevelopmentTimeline.astro';
 import LatestMilestone from './LatestMilestone.astro';
 import HuehuecoyotlFaq from './HuehuecoyotlFaq.astro';
 import HueScreenshot from './HueScreenshot.astro';
-import HueScreenshotLightbox from './HueScreenshotLightbox.astro';
+import ScreenshotLightbox from './ScreenshotLightbox.astro';
 import { getProjectMilestones } from '../lib/milestones';
 
 interface Props {
@@ -57,7 +57,7 @@ const highlights = [
   },
 ];
 ---
-<div class="hue-page">
+<div class="hue-page" data-screenshot-gallery>
   <section class="hue-hero">
     <div class="wrap">
       <a class="back-link" href="/projects/">All projects</a>
@@ -161,5 +161,5 @@ const highlights = [
   <HuehuecoyotlFeatures />
   <div class="hue-feature-index feature-tint"><HuehuecoyotlFaq manualUrl={manualUrl} hasDownloads={Boolean(downloads)} /></div>
   <div class="wrap credits" id="credits"><MediaCredits /></div>
-  <HueScreenshotLightbox />
+  <ScreenshotLightbox project="Huehuecoyotl" />
 </div>

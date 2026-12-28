@@ -1,0 +1,174 @@
+---
+interface Props {
+  project: string;
+  theme?: 'hue' | 'vblub';
+}
+
+const { project, theme = 'hue' } = Astro.props;
+---
+<dialog class="screenshot-lightbox" data-theme={theme} aria-label={`${project} screenshots`}>
+  <header class="screenshot-lightbox-header">
+    <h2 class="screenshot-lightbox-heading" aria-live="polite">
+      <span data-title></span> <small data-count></small>
+    </h2>
+    <form method="dialog">
+      <button type="submit" class="screenshot-lightbox-control" aria-label="Close screenshots" autofocus>×</button>
+    </form>
+  </header>
+  <div class="screenshot-lightbox-stage" tabindex="0" role="group" aria-label="Screenshot. Use the arrow keys to pan when zoomed.">
+    <img alt="" draggable="false" />
+  </div>
+  <footer class="screenshot-lightbox-footer">
+    <div class="screenshot-lightbox-controls" role="group" aria-label="Browse screenshots">
+      <button type="button" class="screenshot-lightbox-control" aria-label="Previous screenshot" data-direction="-1">←</button>
+      <button type="button" class="screenshot-lightbox-control" aria-label="Next screenshot" data-direction="1">→</button>
+    </div>
+    <p class="screenshot-lightbox-hint">
+      <span data-fit-hint>Swipe to browse · Pinch to zoom</span>
+      <span data-zoom-hint hidden>Drag to pan · Pinch to zoom</span>
+    </p>
+    <div class="screenshot-lightbox-controls" role="group" aria-label="Screenshot zoom">
+      <button type="button" class="screenshot-lightbox-control" aria-label="Zoom out" data-zoom-out>−</button>
+      <button type="button" class="screenshot-lightbox-control screenshot-lightbox-fit" aria-label="Fit screenshot in view" data-fit>Fit</button>
+      <button type="button" class="screenshot-lightbox-control" aria-label="Zoom in" data-zoom-in>+</button>
+    </div>
+  </footer>
+</dialog>
+
+<style>
+  :global(html:has(.screenshot-lightbox[open])) { overflow: hidden; }
+
+  .screenshot-lightbox {
+    --viewer-border: #6b547a;
+    --viewer-background: #21182c;
+    --viewer-ink: #fbf3ff;
+    --viewer-muted: #d6c6df;
+    --viewer-stage: #100d15;
+    --viewer-control-border: #725f80;
+    --viewer-control: #30243c;
+    --viewer-hover: #493552;
+    --viewer-focus: #ffd49a;
+    width: min(74rem, calc(100% - 2rem));
+    height: min(53rem, calc(100dvh - 2rem));
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--viewer-border);
+    border-radius: .9rem;
+    background: var(--viewer-background);
+    color: var(--viewer-ink);
+    box-shadow: 0 1rem 5rem #0009;
+  }
+
+  .screenshot-lightbox[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  .screenshot-lightbox[data-theme="vblub"] {
+    --viewer-border: #536e84;
+    --viewer-background: #162b3c;
+    --viewer-ink: #f0f7fc;
+    --viewer-muted: #b6d2e2;
+    --viewer-stage: #101e2b;
+    --viewer-control-border: #54758d;
+    --viewer-control: #223f55;
+    --viewer-hover: #34576f;
+    --viewer-focus: #a4dafa;
+  }
+
+  .screenshot-lightbox::backdrop { background: #130c1be8; }
+  .screenshot-lightbox[data-theme="vblub"]::backdrop { background: #0c1926e8; }
+
+  .screenshot-lightbox-header, .screenshot-lightbox-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .65rem;
+    padding: .55rem .85rem;
+  }
+
+  .screenshot-lightbox-heading {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: .25rem .75rem;
+    font-size: clamp(1.05rem, 3vw, 1.35rem);
+    letter-spacing: -.025em;
+    line-height: 1.2;
+  }
+
+  .screenshot-lightbox-heading small {
+    color: var(--viewer-muted);
+    font: 600 .8rem/1.2 var(--mono);
+    white-space: nowrap;
+  }
+
+  .screenshot-lightbox-stage {
+    background: var(--viewer-stage);
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .screenshot-lightbox-stage[data-zoomed] { cursor: grab; }
+  .screenshot-lightbox-stage[data-zoomed]:active { cursor: grabbing; }
+
+  .screenshot-lightbox-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  .screenshot-lightbox-controls { display: flex; gap: .4rem; }
+
+  .screenshot-lightbox-control {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 .45rem;
+    border: 1px solid var(--viewer-control-border);
+    border-radius: .45rem;
+    background: var(--viewer-control);
+    color: inherit;
+    font: 650 1.3rem/1 system-ui, sans-serif;
+    cursor: pointer;
+  }
+
+  .screenshot-lightbox-control:hover { background: var(--viewer-hover); }
+  .screenshot-lightbox-control[aria-disabled="true"] { opacity: .56; cursor: default; }
+  .screenshot-lightbox-control[aria-disabled="true"]:hover { background: var(--viewer-control); }
+  .screenshot-lightbox-fit { font-size: .9rem; }
+  .screenshot-lightbox :focus-visible { outline: 2px solid var(--viewer-focus); outline-offset: 3px; }
+  .screenshot-lightbox-stage:focus-visible { outline-offset: -3px; }
+
+  .screenshot-lightbox-hint { display: none; color: var(--viewer-muted); font-size: .8rem; }
+
+  @media (pointer: coarse), (max-width: 650px) {
+    .screenshot-lightbox-hint { display: block; }
+  }
+
+  @media (max-width: 650px) {
+    .screenshot-lightbox {
+      width: calc(100% - 1rem);
+      height: calc(100dvh - 1rem);
+      border-radius: .65rem;
+    }
+
+    .screenshot-lightbox-header, .screenshot-lightbox-footer { padding-inline: .55rem; }
+    .screenshot-lightbox-footer { flex-wrap: wrap; }
+    .screenshot-lightbox-hint { order: 1; width: 100%; text-align: center; }
+  }
+</style>
+
+<script>
+  import { setupScreenshotLightbox } from '../scripts/screenshot-lightbox';
+
+  for (const dialog of document.querySelectorAll<HTMLDialogElement>('.screenshot-lightbox')) {
+    if (typeof dialog.showModal === 'function') setupScreenshotLightbox(dialog);
+  }
+</script>

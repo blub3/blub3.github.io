@@ -15,6 +15,7 @@ The portfolio is an Astro site. Add routine updates as Markdown content. The sit
 | Huehuecoyotl hero, version, or gallery | `src/components/Huehuecoyotl.astro` |
 | Xbox hardware support and FAQ | `src/components/XboxProject.astro` |
 | vBlub features, roadmap, and FAQ | `src/components/VBlub.astro` |
+| vBlub interface tour and approved captures | `src/components/VBlubTour.astro`, `src/assets/vblub/screenshots/` |
 | vBlub guest compatibility and host test results | `src/components/VBlubCompatibility.astro` |
 | Homepage or About | `src/pages/index.astro` or `src/pages/about.astro` |
 | Privacy | `src/pages/privacy.astro` |
@@ -95,6 +96,7 @@ Describe how the tool helps, what was tested, and any limits a reader should kno
 ## Media, licences and privacy
 
 - Do not show Apple’s desktop, wallpapers, icons or logo. Pictures of vBlub’s own window are fine.
+- For the vBlub interface tour, use only owner-approved Set A captures. Keep the originals in `src/assets/vblub/screenshots/` and use `VBlubCapture.astro` for the responsive frame and full-size viewer.
 - Never link to or name a source for system discs, ROMs, serial numbers or console keys.
 - Say what an emulator or driver does. Do not invite people to run Mac OS on computers that are not from Apple.
 - Keep the notes about Apple’s licence and the trademarks on the vBlub and Xbox pages.

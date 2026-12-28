@@ -5,6 +5,10 @@ import LatestMilestone from './LatestMilestone.astro';
 import VBlubArtwork from './VBlubArtwork.astro';
 import VBlubCompatibility from './VBlubCompatibility.astro';
 import VBlubSnapshot from './VBlubSnapshot.astro';
+import VBlubCapture from './VBlubCapture.astro';
+import VBlubTour from './VBlubTour.astro';
+import ScreenshotLightbox from './ScreenshotLightbox.astro';
+import machineTable from '../assets/vblub/screenshots/table.png';
 import { getProjectMilestones } from '../lib/milestones';
 import '../styles/vblub.css';
 
@@ -42,7 +46,7 @@ const faq = [
   { question: 'Can I emulate a G3 or G5 already?', answer: 'The first architecture target is Power Mac G4. Additional boards, processors and exact model configurations are planned for later versions.' },
 ];
 ---
-<div class="v-page">
+<div class="v-page" data-screenshot-gallery>
   <section class="v-hero">
     <div class="wrap">
       <a class="back-link" href="/projects/">All projects</a>
@@ -53,22 +57,24 @@ const faq = [
           <p class="v-tagline">PowerPC Macs<br />on modern hardware.</p>
           <p class="lead">vBlub emulates the hardware of a Power Mac G4 on x86-64 computers. Manage entire virtual machines, preserve their state, and explore the hardware of another era.</p>
           <p class="v-status"><i aria-hidden="true"></i>In development · no public release yet</p>
+        </div>
+        <div class="v-hero-visual">
+          <VBlubCapture image={machineTable} title="All machines" alt="The vBlub table listing virtual machines, their running states, processor usage, disk and network activity, and individual controls." caption="Track the state and activity of a collection from a single view." variant="hero" />
+        </div>
+        <div class="v-hero-details">
           <div class="actions">
-            <a class="button v-primary" href="#compatibility">Explore compatibility</a>
+            <a class="button v-primary" href="#interface">Explore the interface</a>
             <a class="button button--outline" href="#timeline">See development progress</a>
           </div>
           <p class="v-hosts">Rust <span>·</span> Linux <span>·</span> Windows <span>·</span> Intel macOS</p>
           <LatestMilestone entry={timeline[0]} />
         </div>
-        <figure class="v-hero-visual">
-          <VBlubArtwork />
-          <figcaption>PowerPC instructions and Radeon graphics are emulated on modern host hardware.</figcaption>
-        </figure>
       </div>
     </div>
   </section>
   <nav class="v-jump" aria-label="Project sections">
     <div class="wrap">
+      <a href="#interface">Interface tour</a>
       <a href="#compatibility">Compatibility</a>
       <a href="#machines">Machine manager</a>
       <a href="#features">Features</a>
@@ -77,6 +83,8 @@ const faq = [
       <a href="#faq">FAQ</a>
     </div>
   </nav>
+
+  <VBlubTour />
 
   <VBlubCompatibility />
 
@@ -97,8 +105,14 @@ const faq = [
   </section>
 
   <section class="wrap v-section" id="features" aria-labelledby="features-title">
-    <p class="label">Under the hood</p>
-    <h2 id="features-title">More than a boot screen.</h2>
+    <div class="v-feature-intro">
+      <div>
+        <p class="label">Under the hood</p>
+        <h2 id="features-title">More than a boot screen.</h2>
+        <p class="lead">PowerPC instructions and Radeon graphics are emulated on modern host hardware.</p>
+      </div>
+      <VBlubArtwork />
+    </div>
     <div class="v-features">
       {features.map(({ mark, title, description, assistant }) => (
         <article class:list={{ 'feature-ai': assistant }}>
@@ -153,5 +167,7 @@ const faq = [
   <div class="wrap v-source">
     <p>vBlub is an independent project, not made, supported or approved by Apple or AMD. Mac, Mac OS, Power Mac, Radeon and other names are trademarks of their respective owners.</p>
     <p>The vBlub logo and the Mac illustrations were made for the project by blub3 with the help of an AI.</p>
+    <p>Interface screenshots supplied by blub3 and captured from vBlub’s development version.</p>
   </div>
+  <ScreenshotLightbox project="vBlub" theme="vblub" />
 </div>
