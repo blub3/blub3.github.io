@@ -1,14 +1,15 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 import DevelopmentTimeline from './DevelopmentTimeline.astro';
 import LatestMilestone from './LatestMilestone.astro';
 import VBlubArtwork from './VBlubArtwork.astro';
-import VBlubCompatibility from './VBlubCompatibility.astro';
 import VBlubSnapshot from './VBlubSnapshot.astro';
 import VBlubCapture from './VBlubCapture.astro';
 import VBlubTour from './VBlubTour.astro';
 import ScreenshotLightbox from './ScreenshotLightbox.astro';
 import machineTable from '../assets/vblub/screenshots/table.png';
+import logo from '../assets/vblub/vblub.png';
 import { getProjectMilestones } from '../lib/milestones';
 import '../styles/vblub.css';
 
@@ -53,7 +54,7 @@ const faq = [
       <div class="v-hero-grid">
         <div class="v-intro">
           <p class="label">PowerPC emulator &amp; machine manager</p>
-          <h1>{project.data.title}<span>.</span></h1>
+          <h1><Image class="v-headline-logo" src={logo} width={256} alt="" loading="eager" /><span class="v-wordmark">{project.data.title}<span class="v-title-dot">.</span></span></h1>
           <p class="v-tagline">PowerPC Macs<br />on modern hardware.</p>
           <p class="lead">vBlub emulates the hardware of a Power Mac G4 on x86-64 computers. Manage entire virtual machines, preserve their state, and explore the hardware of another era.</p>
           <p class="v-status"><i aria-hidden="true"></i>In development · no public release yet</p>
@@ -75,7 +76,6 @@ const faq = [
   <nav class="v-jump" aria-label="Project sections">
     <div class="wrap">
       <a href="#interface">Interface tour</a>
-      <a href="#compatibility">Compatibility</a>
       <a href="#machines">Machine manager</a>
       <a href="#features">Features</a>
       <a href="#timeline">Development progress</a>
@@ -85,8 +85,6 @@ const faq = [
   </nav>
 
   <VBlubTour />
-
-  <VBlubCompatibility />
 
   <section class="v-tint" id="machines" aria-labelledby="machines-title">
     <div class="wrap v-section machine-grid">

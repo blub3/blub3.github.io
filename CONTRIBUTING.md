@@ -16,7 +16,6 @@ The portfolio is an Astro site. Add routine updates as Markdown content. The sit
 | Xbox hardware support and FAQ | `src/components/XboxProject.astro` |
 | vBlub features, roadmap, and FAQ | `src/components/VBlub.astro` |
 | vBlub interface tour and approved captures | `src/components/VBlubTour.astro`, `src/assets/vblub/screenshots/` |
-| vBlub guest compatibility and host test results | `src/components/VBlubCompatibility.astro` |
 | Homepage or About | `src/pages/index.astro` or `src/pages/about.astro` |
 | Privacy | `src/pages/privacy.astro` |
 
@@ -68,7 +67,7 @@ Use the actual capture and write alt text that describes what matters. Check the
 
 ## Update open work
 
-Edit the project's `next` list in `src/content/projects/`. Each item has a `title` and a short `description`. Remove completed items from the list and record their verified results as milestones. Update the hardware overview, guest compatibility and FAQ when a test changes an existing support claim.
+Edit the project's `next` list in `src/content/projects/`. Each item has a `title` and a short `description`. Remove completed items from the list and record their verified results as milestones. Update the hardware overview and FAQ when a test changes an existing support claim.
 
 ## Add or update an Xbox tool
 
