@@ -37,7 +37,7 @@ const roadmap = [
 const faq = [
   { question: 'Can I download vBlub yet?', answer: 'vBlub is in active development and has no public release yet.' },
   { question: 'Which hosts are supported?', answer: 'vBlub targets x86-64 Linux, Windows and Intel macOS. Guest sessions have been tested on Linux and Intel macOS. Windows has automated tests so far.' },
-  { question: 'Are Mac OS and graphics ROMs included?', answer: 'You supply installation media and any proprietary ROMs required by your selected configuration. The emulator code is licensed under Apache 2.0.' },
+  { question: 'Are Mac OS and graphics ROMs included?', answer: 'No. You need discs and ROMs of your own. Apple’s licences restrict Mac OS X to Apple computers and Mac OS 9 to computers originally shipped with a licensed version of Mac OS, and vBlub gives you no right to use either. Check your licence first. The emulator code is licensed under Apache 2.0.' },
   { question: 'Can an AI assistant use my machines?', answer: 'The optional MCP integration exposes controls you explicitly enable. The integration has been exercised by a test client; a real assistant session is planned.' },
   { question: 'Can I emulate a G3 or G5 already?', answer: 'The first architecture target is Power Mac G4. Additional boards, processors and exact model configurations are planned for later versions.' },
 ];
@@ -51,7 +51,7 @@ const faq = [
           <p class="label">PowerPC emulator &amp; machine manager</p>
           <h1>{project.data.title}<span>.</span></h1>
           <p class="v-tagline">PowerPC Macs<br />on modern hardware.</p>
-          <p class="lead">Run classic Mac software on modern x86-64 computers. Manage entire virtual machines, preserve their state, and explore the hardware of another era.</p>
+          <p class="lead">vBlub emulates the hardware of a Power Mac G4 on x86-64 computers. Manage entire virtual machines, preserve their state, and explore the hardware of another era.</p>
           <p class="v-status"><i aria-hidden="true"></i>In development · no public release yet</p>
           <div class="actions">
             <a class="button v-primary" href="#compatibility">Explore compatibility</a>
@@ -151,7 +151,7 @@ const faq = [
     </div>
   </section>
   <div class="wrap v-source">
-    <p>vBlub is an independent project. Mac OS, Power Mac and Radeon are trademarks of their respective owners.</p>
-    <p>vBlub logo and Mac illustrations created for the project by blub3.</p>
+    <p>vBlub is an independent project, not made, supported or approved by Apple or AMD. Mac, Mac OS, Power Mac, Radeon and other names are trademarks of their respective owners.</p>
+    <p>The vBlub logo and the Mac illustrations were made for the project by blub3 with the help of an AI.</p>
   </div>
 </div>

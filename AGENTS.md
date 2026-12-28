@@ -74,7 +74,7 @@ npm run preview
 
 | Path | Purpose |
 | --- | --- |
-| `src/pages/` | Home, About and Impressum, project routes, and the 404 page |
+| `src/pages/` | Home, About and Impressum, Privacy, project routes, and the 404 page |
 | `src/layouts/`, `src/components/`, `src/styles/`, `src/scripts/` | Shared page chrome, project sections, styling, and browser interactions |
 | `src/content/projects/` | Project summaries and open-work lists |
 | `src/content/milestones/`, `src/content/xbox-tools/` | Dated project milestones and Xbox tool cards |

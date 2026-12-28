@@ -17,6 +17,7 @@ The portfolio is an Astro site. Add routine updates as Markdown content. The sit
 | vBlub features, roadmap, and FAQ | `src/components/VBlub.astro` |
 | vBlub guest compatibility and host test results | `src/components/VBlubCompatibility.astro` |
 | Homepage or About | `src/pages/index.astro` or `src/pages/about.astro` |
+| Privacy | `src/pages/privacy.astro` |
 
 ## Add a milestone
 
@@ -90,6 +91,14 @@ Describe how the tool helps, what was tested, and any limits a reader should kno
 - Use up to four optional `indicators` for an illustration, or add an optional `image` with `src` and `alt` for a real screenshot. The image takes precedence. From a tool file, a capture path can start with `../../assets/osx360/`.
 - The Markdown body and any optional `links` appear when a visitor expands the card. A local anchor such as `"#xenos-demo"` links to an existing section on the Xbox page. Quote it in YAML.
 - Preserve the **Use at your own risk** warning beside the firmware and driver source links when updating the Xbox page.
+
+## Media, licences and privacy
+
+- Do not show Apple’s desktop, wallpapers, icons or logo. Pictures of vBlub’s own window are fine.
+- Never link to or name a source for system discs, ROMs, serial numbers or console keys.
+- Say what an emulator or driver does. Do not invite people to run Mac OS on computers that are not from Apple.
+- Keep the notes about Apple’s licence and the trademarks on the vBlub and Xbox pages.
+- If the site ever gets cookies, statistics, a contact form, embedded videos or anything from another server, tell the owner first and update `/privacy/` in the same pull request.
 
 ## Preview and review
 
