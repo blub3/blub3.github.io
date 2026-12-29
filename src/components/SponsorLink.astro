@@ -1,0 +1,29 @@
+---
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+<a class:list={['button', 'sponsor-link', { 'sponsor-link--compact': compact }]} href="https://github.com/sponsors/blub3">
+  <span aria-hidden="true">♡</span> Sponsor blub3
+</a>
+
+<style>
+  .sponsor-link {
+    flex: none;
+    gap: .45rem;
+    border-color: var(--sponsor-accent, var(--green));
+    background: white;
+    color: var(--sponsor-accent, var(--green));
+    white-space: nowrap;
+    transition: background-color .15s ease, color .15s ease;
+  }
+
+  .sponsor-link span { font-size: 1.4em; line-height: 1; }
+  .sponsor-link:hover { background: var(--sponsor-accent, var(--green)); color: white; text-decoration: none; }
+  .sponsor-link:focus-visible { outline-color: var(--sponsor-accent, var(--green)); }
+  .sponsor-link--compact { min-height: 44px; padding: .35rem .75rem; font-size: .88rem; }
+
+  @media (prefers-reduced-motion: reduce) { .sponsor-link { transition: none; } }
+</style>

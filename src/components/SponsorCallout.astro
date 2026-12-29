@@ -1,0 +1,38 @@
+---
+import SponsorLink from './SponsorLink.astro';
+
+interface Props {
+  home?: boolean;
+}
+
+const { home = false } = Astro.props;
+const Heading = home ? 'h2' : 'h3';
+---
+<aside class:list={['sponsor-callout', { 'sponsor-callout--home': home }]} aria-label="Support my work">
+  <div class="sponsor-copy">
+    <Heading>Support my work</Heading>
+    <p>If you enjoy my projects, consider supporting their development. Your sponsorship helps fund hardware, testing and the continued exploration of old and new technology.</p>
+  </div>
+  <SponsorLink />
+</aside>
+
+<style>
+  .sponsor-callout {
+    --sponsor-accent: var(--progress-accent, var(--green));
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .9rem 1.5rem;
+    margin-top: 1.6rem;
+    padding: clamp(1rem, 3vw, 1.4rem);
+    border: 1px solid var(--progress-line, var(--line));
+    border-radius: .65rem;
+    background: var(--progress-tint, var(--canvas));
+  }
+
+  .sponsor-copy { flex: 1 1 17rem; min-width: 0; }
+  .sponsor-copy h2, .sponsor-copy h3 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -.025em; color: var(--sponsor-accent); }
+  .sponsor-copy p { margin-top: .35rem; max-width: 45rem; color: var(--muted); font-size: .95rem; }
+  .sponsor-callout--home { max-width: 42rem; padding: 0; border: 0; background: transparent; }
+</style>

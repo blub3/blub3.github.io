@@ -17,6 +17,7 @@ The portfolio is an Astro site. Add routine updates as Markdown content. The sit
 | vBlub features, roadmap, and FAQ | `src/components/VBlub.astro` |
 | vBlub interface tour and approved captures | `src/components/VBlubTour.astro`, `src/assets/vblub/screenshots/` |
 | Homepage or About | `src/pages/index.astro` or `src/pages/about.astro` |
+| Sponsor button and support message | `src/components/SponsorLink.astro` and `src/components/SponsorCallout.astro` |
 | Privacy | `src/pages/privacy.astro` |
 
 ## Add a milestone
