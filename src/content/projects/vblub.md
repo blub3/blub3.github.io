@@ -6,6 +6,16 @@ status: experimental
 draft: false
 category: Emulator
 featuredOrder: 3
+seo:
+  title: "vBlub – PowerPC G4 Emulator for Windows, Linux & Intel macOS"
+  description: "vBlub is a free, open-source PowerPC G4 emulator and virtual machine manager with Vulkan graphics. Public beta for x86-64 Windows, Linux and Intel macOS."
+  image:
+    src: /social/vblub.jpg
+    alt: vBlub logo and actual virtual machine manager, with public beta host platforms
+  application:
+    category: UtilitiesApplication
+    operatingSystems: [Windows x86-64, Linux x86-64, Intel macOS]
+    license: https://www.apache.org/licenses/LICENSE-2.0
 repositories:
   - label: GitHub source
     url: https://github.com/blub3/vBlub

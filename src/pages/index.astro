@@ -8,7 +8,11 @@ const featured = (await publishedProjects())
   .filter(({ data }) => data.featuredOrder !== undefined)
   .sort((a, b) => a.data.featuredOrder! - b.data.featuredOrder!);
 ---
-<Site description="Software projects by blub3, from desktop media tools to modern software for older hardware.">
+<Site
+  title="Emulation, Media Software & Retro Hardware Projects"
+  description="Explore blub3's software projects: vBlub PowerPC emulation, Huehuecoyotl media center and Mac OS X on Xbox 360 hardware support."
+  structuredData={{ '@type': 'WebSite', name: 'blub3' }}
+>
   <section class="wrap home-intro">
     <div>
       <h1 class="hero-wordmark">blub<span>3</span></h1>

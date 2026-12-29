@@ -10,7 +10,7 @@ The portfolio is an Astro site. Add routine updates as Markdown content. The sit
 | Mac OS X on Xbox 360 development milestone | `src/content/milestones/osx360/` |
 | vBlub development milestone | `src/content/milestones/vblub/` |
 | Xbox tool such as XenonStats | `src/content/xbox-tools/` |
-| Project summary, catalog image, open work, or project downloads | `src/content/projects/` |
+| Project summary, catalog image, open work, downloads, or search and sharing metadata | `src/content/projects/` |
 | Huehuecoyotl features and FAQ | `src/components/HuehuecoyotlFeatures.astro` and `src/components/HuehuecoyotlFaq.astro` |
 | Huehuecoyotl hero, version, or gallery | `src/components/Huehuecoyotl.astro` |
 | Xbox hardware support and FAQ | `src/components/XboxProject.astro` |
@@ -103,6 +103,16 @@ Describe how the tool helps, what was tested, and any limits a reader should kno
 - Say what an emulator or driver does. Do not invite people to run Mac OS on computers that are not from Apple.
 - Keep the notes about Apple’s licence and the trademarks on the vBlub and Xbox pages.
 - If the site ever gets cookies, statistics, a contact form, embedded videos or anything from another server, tell the owner first and update `/privacy/` in the same pull request.
+
+## Search and social sharing
+
+The shared Site layout generates canonical URLs, search descriptions, Open Graph and Twitter cards. Each project's optional `seo` block in `src/content/projects/` supplies a descriptive page title, summary and a 1200 × 630 JPEG share image from `public/social/`, with alt text. Use approved artwork or screenshots and avoid version numbers on the image so routine milestone updates do not require new artwork. The project title and summary are the fallback when the block is omitted.
+
+For downloadable applications, the optional `seo.application` block describes the application category, supported host operating systems and licence where verified. The published download version and package links supply the software structured data. Keep prerelease platforms distinct from stable releases, and only describe verified support. Do not invent ratings or reviews. For source-only projects, the structured data uses their public repository links.
+
+The sitemap at `/sitemap.xml` includes the homepage, catalog, published projects, About and Privacy automatically. Keep it aligned with the canonical URLs if adding or changing routes. The `public/robots.txt` file points crawlers to the sitemap. The 404 page is excluded from indexing.
+
+After an SEO change is deployed, check the page metadata, share image URLs, sitemap and robots file on blub3.com. Submit `https://blub3.com/sitemap.xml` in the owner's verified [Google Search Console](https://search.google.com/search-console/) property when ready.
 
 ## Preview and review
 

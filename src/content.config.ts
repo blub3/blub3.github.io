@@ -19,6 +19,19 @@ const projects = defineCollection({
     draft: z.boolean(),
     category: z.string().trim().min(1).optional(),
     featuredOrder: z.number().int().positive().optional(),
+    seo: z.object({
+      title: text,
+      description: text,
+      image: z.object({
+        src: z.string().regex(/^\/social\/[a-z0-9-]+\.jpg$/),
+        alt: text,
+      }),
+      application: z.object({
+        category: text,
+        operatingSystems: z.array(text).min(1),
+        license: z.url({ protocol: /^https$/ }).optional(),
+      }).optional(),
+    }).optional(),
     images: z.array(z.object({ src: image(), alt: z.string().trim().min(1) })).default([]),
     repositories: z.array(link).default([]),
     docs: link.optional(),

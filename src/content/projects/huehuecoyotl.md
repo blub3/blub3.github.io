@@ -6,6 +6,15 @@ status: active
 draft: false
 category: Desktop app
 featuredOrder: 1
+seo:
+  title: "Huehuecoyotl – Media Center & Hi-Res Music Player"
+  description: "Organize and play films, TV, music and audiobooks from local libraries, network shares and archives with Hi-Res audio. Windows, Linux and macOS beta."
+  image:
+    src: /social/huehuecoyotl.jpg
+    alt: Huehuecoyotl desktop media center with the Home library and playback interface
+  application:
+    category: MultimediaApplication
+    operatingSystems: [Windows, Linux]
 images:
   - src: ../../assets/huehuecoyotl/meridian/home-library.png
     alt: Huehuecoyotl Home with items in progress, recently added titles and albums
