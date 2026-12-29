@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css';
+import SponsorLink from '../components/SponsorLink.astro';
 
 interface Props {
   title?: string;
@@ -41,6 +42,7 @@ const onProjects = pathname.startsWith('/projects/');
           <a href="/about/#impressum">Impressum</a>
           <a href="/privacy/">Privacy</a>
           <a href="https://github.com/blub3">GitHub</a>
+          <SponsorLink compact />
         </nav>
       </div>
     </footer>
