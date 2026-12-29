@@ -28,6 +28,9 @@ const projects = defineCollection({
       windows: z.url({ protocol: /^https$/ }),
       linux: z.url({ protocol: /^https$/ }),
       releaseNotes: z.url({ protocol: /^https$/ }),
+      macos: z.url({ protocol: /^https$/ }).optional(),
+      checksum: z.url({ protocol: /^https$/ }).optional(),
+      installation: z.url({ protocol: /^https$/ }).optional(),
       macosBeta: z.object({
         version: text,
         dmg: z.url({ protocol: /^https$/ }),

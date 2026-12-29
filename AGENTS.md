@@ -84,7 +84,7 @@ npm run preview
 ## Current priorities
 
 - Refresh milestones when asked. Use verified results from [Huehuecoyotl](https://github.com/blub3/huehuecoyotl), [osx360-drivers](https://github.com/blub3/osx360-drivers), and [OpenBIOS](https://github.com/blub3/openbios). Add Markdown entries using [CONTRIBUTING.md](CONTRIBUTING.md) and distinguish shipped features, host tests, and tests on real hardware.
-- Check the private vBlub repository through authorized GitHub access for verified results when asked. Follow the private-project instructions in [CONTRIBUTING.md](CONTRIBUTING.md), including omitting private source and download links from public updates.
+- Use the [public vBlub repository](https://github.com/blub3/vBlub) and tagged release documentation for verified portfolio updates. Follow [CONTRIBUTING.md](CONTRIBUTING.md) to refresh the approved beta packages. Keep private development repository links, commit identifiers, test logs and downloads out of the public site and PRs.
 - Keep each project's `next` list current. The tracked lists cover Windows signing for Huehuecoyotl and graphics, processor stability, and AltiVec work for Xbox 360. Check the source repositories before updating a claim.
 - Keep release and download links out of project updates until the owner approves them. Keep the Xbox firmware and driver risk warning next to the source links, and keep the owner's full name and address on About. Use original or freely reusable demo media and include any required credits.
 

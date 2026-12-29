@@ -7,6 +7,7 @@ import VBlubArtwork from './VBlubArtwork.astro';
 import VBlubSnapshot from './VBlubSnapshot.astro';
 import VBlubCapture from './VBlubCapture.astro';
 import VBlubTour from './VBlubTour.astro';
+import VBlubDownloads from './VBlubDownloads.astro';
 import ScreenshotLightbox from './ScreenshotLightbox.astro';
 import machineTable from '../assets/vblub/screenshots/table.png';
 import logo from '../assets/vblub/vblub.png';
@@ -18,32 +19,34 @@ interface Props {
 }
 
 const { project } = Astro.props;
+const { downloads } = project.data;
 const timeline = await getProjectMilestones('vblub');
 const features = [
   { mark: 'PPC', title: 'PowerPC execution', description: 'G4 instructions translated to x86-64, with a reference interpreter and AltiVec. Two concurrent processors have been tested in Leopard and remain experimental.' },
-  { mark: '3D', title: 'Radeon graphics', description: 'Radeon 9700 and 9000 Pro emulation rendered through Vulkan. Quake III Arena was played by hand at 1600 × 1200 on Mac OS 9.2.2. Its demo runs at 51 to 60 frames per second on a Linux PC with an RTX 3080. Broader game compatibility is still open.' },
+  { mark: '3D', title: 'Radeon graphics', description: 'Radeon 9700 and 9000 Pro emulation rendered through Vulkan. Quake III Arena was played by hand at 1600 × 1200 on Mac OS 9.2.2. Its demo runs at 51 to 60 frames per second on a Linux PC with an RTX 3080; Radeon gameplay was also tested on Windows. Broader game compatibility remains open.' },
   { mark: 'NET', title: 'Guest networking', description: 'Closed by default. Allow internet access, networks between guests, port forwarding and simulated slower connections as needed.' },
-  { mark: 'I/O', title: 'Disk and device access', description: 'Growing disks, image copies and shared folders. Linux write access was tested from Leopard and is opt-in. Physical USB handover has been tested on hosts; guest USB access is still in development.' },
+  { mark: 'I/O', title: 'Disk and device access', description: 'Growing disks, image copies and optional Linux shared-folder writing. A physical USB stick passed through to Leopard on Linux Mint supported reading and writing. Other USB device types remain open.' },
   { mark: 'CLI', title: 'Local control', description: 'Manage machines from the command line, integrate through the local API, or enable password-protected local VNC.' },
-  { mark: 'MCP', title: 'AI assistants', description: 'Let an MCP-capable assistant see a guest, interact with it or manage snapshots, with permissions per machine and an activity log. Test client verified; real assistant trials pending.', assistant: true },
+  { mark: 'MCP', title: 'AI assistants', description: 'Let an MCP-capable assistant see a guest, interact with it or manage snapshots, with permissions per machine and an activity log. Claude Code was tested once on Linux, viewing Leopard, typing and taking a snapshot.', assistant: true },
 ];
 const models = [
-  { art: 'mdd', title: 'Power Mac G4', status: 'Version 1 · in development', description: 'Current architecture target.', current: true },
+  { art: 'mdd', title: 'Power Mac G4', status: 'Version 1 · public beta', description: 'Current architecture target.', current: true },
   { art: 'cube', title: 'Power Mac G4 Cube', status: 'Version 2 · planned', description: 'Model-specific configuration.' },
   { art: 'imac', title: 'iMac G3', status: 'Version 2 · planned', description: 'More PowerPC systems.' },
   { art: 'g5', title: 'Power Mac G5', status: 'Version 2 · planned', description: 'New boards and processors.' },
 ];
 const roadmap = [
-  { version: '1.0', title: 'G4 foundations', description: 'Guest compatibility, speed and host support.' },
+  { version: '1.0', title: 'G4 foundations', description: 'First public beta available. Further speed, parallel CPU and 3D work planned.' },
   { version: '2.0', title: 'Mac catalogue', description: 'G3, more G4 models, G5 and original configurations.' },
   { version: '2.1–2.2', title: 'Guest tools and graphics', description: 'Clipboard, resolution and planned Voodoo cards.' },
   { version: '2.5', title: 'Earlier PowerPC Macs', description: '601, 603 and 604 models with supplied ROMs.' },
 ];
 const faq = [
-  { question: 'Can I download vBlub yet?', answer: 'vBlub is in active development and has no public release yet.' },
-  { question: 'Which hosts are supported?', answer: 'vBlub targets x86-64 Linux, Windows and Intel macOS. Guest sessions have been tested most on Linux and Intel macOS. Mac OS 9 has also run on a Windows PC for a short time; installing a guest and 3D graphics have not been tried on Windows yet.' },
+  { question: 'Can I download vBlub yet?', answer: downloads ? `Yes. vBlub ${downloads.version} is a public prerelease for Linux, Windows and Intel macOS. The packages are unsigned and hardware coverage is limited.` : 'Check the public vBlub repository for current availability.', link: downloads ? { label: 'View beta downloads', href: '#downloads' } : undefined },
+  { question: 'Which hosts are supported?', answer: 'vBlub targets x86-64 Linux, Windows and Intel macOS 12 or newer. On Windows, Mac OS 9.2.2 and Quake III Arena with the Radeon 9000 Pro have been tested by hand. Installing a guest on Windows has not been tried. Leopard was also tested by hand with Radeon 9700 graphics on an Intel Mac.' },
   { question: 'Are Mac OS and graphics ROMs included?', answer: 'No. You need discs and ROMs of your own. Apple’s licences restrict Mac OS X to Apple computers and Mac OS 9 to computers originally shipped with a licensed version of Mac OS, and vBlub gives you no right to use either. Check your licence first. The emulator code is licensed under Apache 2.0.' },
-  { question: 'Can an AI assistant use my machines?', answer: 'The optional MCP integration exposes controls you explicitly enable. The integration has been exercised by a test client; a real assistant session is planned.' },
+  { question: 'Can an AI assistant use my machines?', answer: 'The optional MCP integration exposes controls you explicitly enable. Claude Code was tested on Linux, viewing Leopard, typing and taking a snapshot. The feature is off by default.' },
+  { question: 'Can I pass through USB storage?', answer: 'The beta supports USB sticks and disks on Linux using an optional helper installed by an administrator. A FAT32 USB stick was tested for reading and writing from Leopard on Linux Mint. Additional storage devices, guest systems and other USB device classes remain to be tested.' },
   { question: 'Can I emulate a G3 or G5 already?', answer: 'The first architecture target is Power Mac G4. Additional boards, processors and exact model configurations are planned for later versions.' },
 ];
 ---
@@ -57,15 +60,16 @@ const faq = [
           <h1><Image class="v-headline-logo" src={logo} width={256} alt="" loading="eager" /><span class="v-wordmark">{project.data.title}<span class="v-title-dot">.</span></span></h1>
           <p class="v-tagline">PowerPC Macs<br />on modern hardware.</p>
           <p class="lead">vBlub emulates the hardware of a Power Mac G4 on x86-64 computers. Manage entire virtual machines, preserve their state, and explore the hardware of another era.</p>
-          <p class="v-status"><i aria-hidden="true"></i>In development · no public release yet</p>
+          <p class="v-status"><i aria-hidden="true"></i>{downloads ? `Public prerelease · ${downloads.version}` : 'In development'}</p>
         </div>
         <div class="v-hero-visual">
           <VBlubCapture image={machineTable} title="All machines" alt="The vBlub table listing virtual machines, their running states, processor usage, disk and network activity, and individual controls." caption="Track the state and activity of a collection from a single view." variant="hero" />
         </div>
         <div class="v-hero-details">
           <div class="actions">
-            <a class="button v-primary" href="#interface">Explore the interface</a>
-            <a class="button button--outline" href="#timeline">See development progress</a>
+            {downloads && <a class="button v-primary" href="#downloads">Download beta</a>}
+            <a class="button button--outline" href="#interface">Explore the interface</a>
+            {project.data.repositories.map(({ label, url }) => <a class="button button--outline" href={url}>{label}</a>)}
           </div>
           <p class="v-hosts">Rust <span>·</span> Linux <span>·</span> Windows <span>·</span> Intel macOS</p>
           <LatestMilestone entry={timeline[0]} />
@@ -75,6 +79,7 @@ const faq = [
   </section>
   <nav class="v-jump" aria-label="Project sections">
     <div class="wrap">
+      {downloads && <a href="#downloads">Download beta</a>}
       <a href="#interface">Interface tour</a>
       <a href="#machines">Machine manager</a>
       <a href="#features">Features</a>
@@ -83,6 +88,8 @@ const faq = [
       <a href="#faq">FAQ</a>
     </div>
   </nav>
+
+  <VBlubDownloads project={project} />
 
   <VBlubTour />
 
@@ -158,7 +165,7 @@ const faq = [
     <div class="wrap v-section v-faq">
       <div><p class="label">Before you try vBlub</p><h2 id="faq-title">Frequently asked questions.</h2></div>
       <div class="faq-list">
-        {faq.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+        {faq.map(({ question, answer, link }) => <details><summary>{question}</summary><p>{answer}{link && <> <a href={link.href}>{link.label}</a>.</>}</p></details>)}
       </div>
     </div>
   </section>

@@ -7,4 +7,4 @@ status: "Host-tested · experimental"
 order: 1
 ---
 
-The Linux manager's handover path is now integrated in the development branch, with the feature switched off. Passing a real device through to a running guest and recovery from guest resets still need end-to-end testing.
+At this stage, the Linux manager's handover path was integrated in the development branch and switched off. A real USB stick was subsequently tested in a running Leopard guest on Linux on 29 December, including reading and writing.
