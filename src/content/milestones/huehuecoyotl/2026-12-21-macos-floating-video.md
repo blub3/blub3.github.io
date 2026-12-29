@@ -9,4 +9,6 @@ source:
   url: https://github.com/blub3/huehuecoyotl/pull/230#issuecomment-7904659607
 ---
 
-Switching renderers on downloaded items preserved playback position and pause state. Both Intel and Apple Silicon slices of the DMG were verified; the app is ad hoc signed and has not been notarized. Native Apple Silicon playback, live SMB, AirPlay receiver playback and HDR still need verification on beta 8.
+Switching renderers on downloaded items preserved playback position and pause state. All seven playback package tests passed. The Intel test also verified the DMG checksum, integrity, installation and launch from Applications, together with the Finder layout. Both Intel and Apple Silicon slices of the DMG were verified; the app is ad hoc signed and has not been notarized.
+
+Native Apple Silicon launch and playback, live SMB, AirPlay receiver playback and disconnect, HDR, subtitle placement across formats and the first-launch Gatekeeper flow still need verification on beta 8.

@@ -13,10 +13,10 @@ next:
     description: Validate long-run disk stability and rendering with two CPUs.
   - title: USB devices
     description: Physical USB handover was tested on Linux and macOS hosts. The Linux manager path is integrated but disabled, with end-to-end guest trials still open.
-  - title: Writable shared folders
-    description: Prototype guest writes were tested with protection switched off. Safe write handling and isolation need to be verified before enabling the feature.
   - title: Platform testing
-    description: Windows guest sessions and release packages remain open.
+    description: Longer guest sessions on Windows, 3D graphics on Windows and release packages remain open.
+  - title: Broader game compatibility
+    description: Quake III Arena has been played by hand on the Linux PC. More titles, graphics configurations and performance tests remain open.
 ---
 
 vBlub is in active development, with Power Mac G4 as its first emulated architecture.

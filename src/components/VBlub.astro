@@ -21,9 +21,9 @@ const { project } = Astro.props;
 const timeline = await getProjectMilestones('vblub');
 const features = [
   { mark: 'PPC', title: 'PowerPC execution', description: 'G4 instructions translated to x86-64, with a reference interpreter and AltiVec. Two concurrent processors have been tested in Leopard and remain experimental.' },
-  { mark: '3D', title: 'Radeon graphics', description: 'Radeon 9700 and 9000 Pro emulation rendered through Vulkan, using the guest’s graphics driver. Desktop and selected 3D applications tested.' },
+  { mark: '3D', title: 'Radeon graphics', description: 'Radeon 9700 and 9000 Pro emulation rendered through Vulkan. Quake III Arena was played by hand at 1600 × 1200 on Mac OS 9.2.2. Its demo runs at 51 to 60 frames per second on a Linux PC with an RTX 3080. Broader game compatibility is still open.' },
   { mark: 'NET', title: 'Guest networking', description: 'Closed by default. Allow internet access, networks between guests, port forwarding and simulated slower connections as needed.' },
-  { mark: 'I/O', title: 'Disk and device access', description: 'Growing disks, image copies and read-only shared folders. Physical USB handover has been tested on hosts, and guest USB access and writable folders are still in development.' },
+  { mark: 'I/O', title: 'Disk and device access', description: 'Growing disks, image copies and shared folders. Linux write access was tested from Leopard and is opt-in. Physical USB handover has been tested on hosts; guest USB access is still in development.' },
   { mark: 'CLI', title: 'Local control', description: 'Manage machines from the command line, integrate through the local API, or enable password-protected local VNC.' },
   { mark: 'MCP', title: 'AI assistants', description: 'Let an MCP-capable assistant see a guest, interact with it or manage snapshots, with permissions per machine and an activity log. Test client verified; real assistant trials pending.', assistant: true },
 ];
@@ -41,7 +41,7 @@ const roadmap = [
 ];
 const faq = [
   { question: 'Can I download vBlub yet?', answer: 'vBlub is in active development and has no public release yet.' },
-  { question: 'Which hosts are supported?', answer: 'vBlub targets x86-64 Linux, Windows and Intel macOS. Guest sessions have been tested on Linux and Intel macOS. Windows has automated tests so far.' },
+  { question: 'Which hosts are supported?', answer: 'vBlub targets x86-64 Linux, Windows and Intel macOS. Guest sessions have been tested most on Linux and Intel macOS. Mac OS 9 has also run on a Windows PC for a short time; installing a guest and 3D graphics have not been tried on Windows yet.' },
   { question: 'Are Mac OS and graphics ROMs included?', answer: 'No. You need discs and ROMs of your own. Apple’s licences restrict Mac OS X to Apple computers and Mac OS 9 to computers originally shipped with a licensed version of Mac OS, and vBlub gives you no right to use either. Check your licence first. The emulator code is licensed under Apache 2.0.' },
   { question: 'Can an AI assistant use my machines?', answer: 'The optional MCP integration exposes controls you explicitly enable. The integration has been exercised by a test client; a real assistant session is planned.' },
   { question: 'Can I emulate a G3 or G5 already?', answer: 'The first architecture target is Power Mac G4. Additional boards, processors and exact model configurations are planned for later versions.' },
@@ -94,7 +94,7 @@ const faq = [
         <p class="lead">Keep multiple machines running, pause or suspend them, clone a clean installation, and return to a saved state, including open applications.</p>
         <dl class="manager-features">
           <div><dt>Snapshots and templates</dt><dd>Save memory and disks together, reuse a base installation, or make a linked clone.</dd></div>
-          <div><dt>Networks and storage</dt><dd>Share folders, set up networks between guests, and use growing disk images.</dd></div>
+          <div><dt>Networks and storage</dt><dd>Share folders, set up networks between guests, and use growing disk images. On Linux, a guest can be allowed to change files in a shared folder. This is off by default, applies to one machine and one folder, and keeps the old versions of changed files. It was tried by hand from Leopard.</dd></div>
           <div><dt>Full screen and control</dt><dd>Switch between running machines, monitor activity, and manage them from the command line.</dd></div>
         </dl>
       </div>
