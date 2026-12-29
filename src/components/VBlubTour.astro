@@ -1,0 +1,89 @@
+---
+import VBlubCapture from './VBlubCapture.astro';
+import newMachine from '../assets/vblub/screenshots/new-machine.png';
+import settings from '../assets/vblub/screenshots/settings.png';
+import snapshots from '../assets/vblub/screenshots/snapshots.png';
+import clone from '../assets/vblub/screenshots/clone.png';
+import checkDisk from '../assets/vblub/screenshots/check-disk.png';
+import network from '../assets/vblub/screenshots/network.png';
+import sharedFolder from '../assets/vblub/screenshots/shared-folder.png';
+import vnc from '../assets/vblub/screenshots/vnc.png';
+import aiAssistants from '../assets/vblub/screenshots/ai-assistants.png';
+import fromElsewhere from '../assets/vblub/screenshots/from-elsewhere.png';
+import protection from '../assets/vblub/screenshots/protection.png';
+
+const chapters = [
+  {
+    id: 'configure', tab: 'Configure', title: 'Build a virtual machine around its hardware.',
+    description: 'Choose a guest system and vBlub suggests a processor, memory and disk configuration. The settings page keeps the essentials accessible, with advanced options when needed.',
+    main: { image: newMachine, title: 'New machine', alt: 'vBlub machine creation screen with guest system, processor, graphics, memory and disk choices.' },
+    related: [
+      { image: settings, title: 'Machine settings', alt: 'Machine settings displaying memory, sound, system and virtual disk configuration.', caption: 'Adjust hardware while the machine is off.' },
+    ],
+  },
+  {
+    id: 'preserve', tab: 'Preserve', title: 'Every experiment has a way back.',
+    description: 'Snapshots keep track of the machine’s state, including open applications. A branching history makes it possible to revisit a saved state, and clones let configurations evolve independently.',
+    main: { image: snapshots, title: 'Snapshot history', alt: 'A branching snapshot tree showing a clean system, installed applications, alternate states and the current suspended machine.' },
+    related: [
+      { image: clone, title: 'Clones and templates', alt: 'Linked and full-copy clone options, automatic snapshots and template controls.', caption: 'Reuse a base configuration or make an independent copy.' },
+      { image: checkDisk, title: 'Read-only disk check', alt: 'Virtual disk usage and a successful read-only disk check in the drive settings.', caption: 'Inspect the disk structure while the machine is off.' },
+    ],
+  },
+  {
+    id: 'connect', tab: 'Connect', title: 'Choose exactly what a guest can reach.',
+    description: 'Five network modes determine whether a guest is disconnected, isolated, online, connected to other guests, or allowed selected host connections. A reachability table makes the boundaries visible.',
+    main: { image: network, title: 'Network modes', alt: 'Network mode choices and a table showing whether the guest can reach the internet, host, home network or other machines.' },
+    related: [
+      { image: sharedFolder, title: 'Shared folders', alt: 'Shared folder settings with the write-access switch off and connection instructions.', caption: 'Optional Linux write access keeps older file versions. Tested from Leopard; off by default.' },
+      { image: vnc, title: 'Local VNC', alt: 'Screen sharing settings with a local address, hidden password and viewing or control options.', caption: 'Optional password-protected viewing and control. Tested from Linux and a MacBook.' },
+    ],
+  },
+  {
+    id: 'control', tab: 'Control', title: 'Decide who can do what.',
+    description: 'The AI assistant settings define permissions for each machine, from viewing its screen to using inputs or managing snapshots. Access is opt-in. The interface also asks before an imported machine receives host resources.',
+    main: { image: aiAssistants, title: 'AI assistant permissions', alt: 'A permissions matrix with switches for screen viewing, mouse and keyboard, machine power, snapshots, settings and deletion.' },
+    related: [
+      { image: fromElsewhere, title: 'Imported machine review', alt: 'Imported machine warning asking whether to grant access to specified host folders, disk images and network connections.', caption: 'Review access to your resources before using an imported configuration.' },
+      { image: protection, title: 'Machine isolation', alt: 'Protection settings showing an enabled machine-isolation switch and a disabled home-network access switch.', caption: 'Host-level isolation on Linux and macOS helps limit guest access to host files.' },
+    ],
+  },
+];
+---
+<section class="v-tour" id="interface" aria-labelledby="interface-title" data-vblub-tour>
+  <div class="wrap v-section">
+    <div class="v-tour-heading">
+      <div>
+        <p class="label">Inside vBlub</p>
+        <h2 id="interface-title">A closer look at the machine manager.</h2>
+      </div>
+      <p class="lead">Explore the real interface, from the first configuration to snapshots, connectivity and fine-grained permissions.</p>
+    </div>
+    <div class="v-tour-tabs" role="tablist" aria-label="Machine manager workflows" hidden>
+      {chapters.map(({ id, tab }, index) => (
+        <button type="button" role="tab" id={`tour-tab-${id}`} aria-controls={`tour-panel-${id}`} aria-selected={index === 0} tabindex={index === 0 ? 0 : -1}>{tab}</button>
+      ))}
+    </div>
+    {chapters.map(({ id, title, description, main, related }) => (
+      <article class="v-tour-panel" id={`tour-panel-${id}`}>
+        <div class="v-tour-story">
+          <h3>{title}</h3>
+          <p>{description}</p>
+        </div>
+        <div class="v-tour-main">
+          <VBlubCapture {...main} />
+        </div>
+        <div class="v-tour-related">
+          {related.map((capture) => <VBlubCapture {...capture} variant="related" />)}
+        </div>
+      </article>
+    ))}
+    <p class="v-tour-note">Screenshots from the current development interface. Select any image to inspect it at full size.</p>
+  </div>
+</section>
+
+<script>
+  import { setupTabs } from '../scripts/tabs';
+
+  for (const picker of document.querySelectorAll<HTMLElement>('.v-tour-tabs')) setupTabs(picker);
+</script>

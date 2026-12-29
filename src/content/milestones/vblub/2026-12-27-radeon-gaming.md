@@ -7,4 +7,4 @@ status: Guest-tested · physical Linux host
 order: 4
 ---
 
-Larger resolutions and broader game compatibility are still open.
+On 28 December, Quake III Arena was played by hand at 1600 × 1200. Its demo runs at 51 to 60 frames per second on a PC with an RTX 3080. The introduction remains black in the 32-bit colour mode, and broader game compatibility is still open.

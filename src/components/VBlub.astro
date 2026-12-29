@@ -1,10 +1,15 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 import DevelopmentTimeline from './DevelopmentTimeline.astro';
 import LatestMilestone from './LatestMilestone.astro';
 import VBlubArtwork from './VBlubArtwork.astro';
-import VBlubCompatibility from './VBlubCompatibility.astro';
 import VBlubSnapshot from './VBlubSnapshot.astro';
+import VBlubCapture from './VBlubCapture.astro';
+import VBlubTour from './VBlubTour.astro';
+import ScreenshotLightbox from './ScreenshotLightbox.astro';
+import machineTable from '../assets/vblub/screenshots/table.png';
+import logo from '../assets/vblub/vblub.png';
 import { getProjectMilestones } from '../lib/milestones';
 import '../styles/vblub.css';
 
@@ -16,9 +21,9 @@ const { project } = Astro.props;
 const timeline = await getProjectMilestones('vblub');
 const features = [
   { mark: 'PPC', title: 'PowerPC execution', description: 'G4 instructions translated to x86-64, with a reference interpreter and AltiVec. Two concurrent processors have been tested in Leopard and remain experimental.' },
-  { mark: '3D', title: 'Radeon graphics', description: 'Radeon 9700 and 9000 Pro emulation rendered through Vulkan, using the guest’s graphics driver. Desktop and selected 3D applications tested.' },
+  { mark: '3D', title: 'Radeon graphics', description: 'Radeon 9700 and 9000 Pro emulation rendered through Vulkan. Quake III Arena was played by hand at 1600 × 1200 on Mac OS 9.2.2. Its demo runs at 51 to 60 frames per second on a Linux PC with an RTX 3080. Broader game compatibility is still open.' },
   { mark: 'NET', title: 'Guest networking', description: 'Closed by default. Allow internet access, networks between guests, port forwarding and simulated slower connections as needed.' },
-  { mark: 'I/O', title: 'Disk and device access', description: 'Growing disks, image copies and read-only shared folders. Physical USB handover has been tested on hosts, and guest USB access and writable folders are still in development.' },
+  { mark: 'I/O', title: 'Disk and device access', description: 'Growing disks, image copies and shared folders. Linux write access was tested from Leopard and is opt-in. Physical USB handover has been tested on hosts; guest USB access is still in development.' },
   { mark: 'CLI', title: 'Local control', description: 'Manage machines from the command line, integrate through the local API, or enable password-protected local VNC.' },
   { mark: 'MCP', title: 'AI assistants', description: 'Let an MCP-capable assistant see a guest, interact with it or manage snapshots, with permissions per machine and an activity log. Test client verified; real assistant trials pending.', assistant: true },
 ];
@@ -36,40 +41,41 @@ const roadmap = [
 ];
 const faq = [
   { question: 'Can I download vBlub yet?', answer: 'vBlub is in active development and has no public release yet.' },
-  { question: 'Which hosts are supported?', answer: 'vBlub targets x86-64 Linux, Windows and Intel macOS. Guest sessions have been tested on Linux and Intel macOS. Windows has automated tests so far.' },
-  { question: 'Are Mac OS and graphics ROMs included?', answer: 'You supply installation media and any proprietary ROMs required by your selected configuration. The emulator code is licensed under Apache 2.0.' },
+  { question: 'Which hosts are supported?', answer: 'vBlub targets x86-64 Linux, Windows and Intel macOS. Guest sessions have been tested most on Linux and Intel macOS. Mac OS 9 has also run on a Windows PC for a short time; installing a guest and 3D graphics have not been tried on Windows yet.' },
+  { question: 'Are Mac OS and graphics ROMs included?', answer: 'No. You need discs and ROMs of your own. Apple’s licences restrict Mac OS X to Apple computers and Mac OS 9 to computers originally shipped with a licensed version of Mac OS, and vBlub gives you no right to use either. Check your licence first. The emulator code is licensed under Apache 2.0.' },
   { question: 'Can an AI assistant use my machines?', answer: 'The optional MCP integration exposes controls you explicitly enable. The integration has been exercised by a test client; a real assistant session is planned.' },
   { question: 'Can I emulate a G3 or G5 already?', answer: 'The first architecture target is Power Mac G4. Additional boards, processors and exact model configurations are planned for later versions.' },
 ];
 ---
-<div class="v-page">
+<div class="v-page" data-screenshot-gallery>
   <section class="v-hero">
     <div class="wrap">
       <a class="back-link" href="/projects/">All projects</a>
       <div class="v-hero-grid">
         <div class="v-intro">
           <p class="label">PowerPC emulator &amp; machine manager</p>
-          <h1>{project.data.title}<span>.</span></h1>
+          <h1><Image class="v-headline-logo" src={logo} width={256} alt="" loading="eager" /><span class="v-wordmark">{project.data.title}<span class="v-title-dot">.</span></span></h1>
           <p class="v-tagline">PowerPC Macs<br />on modern hardware.</p>
-          <p class="lead">Run classic Mac software on modern x86-64 computers. Manage entire virtual machines, preserve their state, and explore the hardware of another era.</p>
+          <p class="lead">vBlub emulates the hardware of a Power Mac G4 on x86-64 computers. Manage entire virtual machines, preserve their state, and explore the hardware of another era.</p>
           <p class="v-status"><i aria-hidden="true"></i>In development · no public release yet</p>
+        </div>
+        <div class="v-hero-visual">
+          <VBlubCapture image={machineTable} title="All machines" alt="The vBlub table listing virtual machines, their running states, processor usage, disk and network activity, and individual controls." caption="Track the state and activity of a collection from a single view." variant="hero" />
+        </div>
+        <div class="v-hero-details">
           <div class="actions">
-            <a class="button v-primary" href="#compatibility">Explore compatibility</a>
+            <a class="button v-primary" href="#interface">Explore the interface</a>
             <a class="button button--outline" href="#timeline">See development progress</a>
           </div>
           <p class="v-hosts">Rust <span>·</span> Linux <span>·</span> Windows <span>·</span> Intel macOS</p>
           <LatestMilestone entry={timeline[0]} />
         </div>
-        <figure class="v-hero-visual">
-          <VBlubArtwork />
-          <figcaption>PowerPC instructions and Radeon graphics are emulated on modern host hardware.</figcaption>
-        </figure>
       </div>
     </div>
   </section>
   <nav class="v-jump" aria-label="Project sections">
     <div class="wrap">
-      <a href="#compatibility">Compatibility</a>
+      <a href="#interface">Interface tour</a>
       <a href="#machines">Machine manager</a>
       <a href="#features">Features</a>
       <a href="#timeline">Development progress</a>
@@ -78,7 +84,7 @@ const faq = [
     </div>
   </nav>
 
-  <VBlubCompatibility />
+  <VBlubTour />
 
   <section class="v-tint" id="machines" aria-labelledby="machines-title">
     <div class="wrap v-section machine-grid">
@@ -88,7 +94,7 @@ const faq = [
         <p class="lead">Keep multiple machines running, pause or suspend them, clone a clean installation, and return to a saved state, including open applications.</p>
         <dl class="manager-features">
           <div><dt>Snapshots and templates</dt><dd>Save memory and disks together, reuse a base installation, or make a linked clone.</dd></div>
-          <div><dt>Networks and storage</dt><dd>Share folders, set up networks between guests, and use growing disk images.</dd></div>
+          <div><dt>Networks and storage</dt><dd>Share folders, set up networks between guests, and use growing disk images. On Linux, a guest can be allowed to change files in a shared folder. This is off by default, applies to one machine and one folder, and keeps the old versions of changed files. It was tried by hand from Leopard.</dd></div>
           <div><dt>Full screen and control</dt><dd>Switch between running machines, monitor activity, and manage them from the command line.</dd></div>
         </dl>
       </div>
@@ -97,8 +103,14 @@ const faq = [
   </section>
 
   <section class="wrap v-section" id="features" aria-labelledby="features-title">
-    <p class="label">Under the hood</p>
-    <h2 id="features-title">More than a boot screen.</h2>
+    <div class="v-feature-intro">
+      <div>
+        <p class="label">Under the hood</p>
+        <h2 id="features-title">More than a boot screen.</h2>
+        <p class="lead">PowerPC instructions and Radeon graphics are emulated on modern host hardware.</p>
+      </div>
+      <VBlubArtwork />
+    </div>
     <div class="v-features">
       {features.map(({ mark, title, description, assistant }) => (
         <article class:list={{ 'feature-ai': assistant }}>
@@ -151,7 +163,9 @@ const faq = [
     </div>
   </section>
   <div class="wrap v-source">
-    <p>vBlub is an independent project. Mac OS, Power Mac and Radeon are trademarks of their respective owners.</p>
-    <p>vBlub logo and Mac illustrations created for the project by blub3.</p>
+    <p>vBlub is an independent project, not made, supported or approved by Apple or AMD. Mac, Mac OS, Power Mac, Radeon and other names are trademarks of their respective owners.</p>
+    <p>The vBlub logo and the Mac illustrations were made for the project by blub3 with the help of an AI.</p>
+    <p>Interface screenshots supplied by blub3 and captured from vBlub’s development version.</p>
   </div>
+  <ScreenshotLightbox project="vBlub" theme="vblub" />
 </div>

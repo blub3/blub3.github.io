@@ -37,7 +37,8 @@ const support: SupportGroup[] = [
     title: 'Experimental',
     items: [
       ['Multicore CPU', 'The corrected three-processor default boot passed on 26 December 2026. More processors still stop the console after minutes to hours.', 'osx360/2026-12-26-default-boot'],
-      ['Xenos GPU', 'The kernel full-screen path is in main but off by default. Quake 3 gameplay was tested with an experimental renderer, and the GPU-drawn desktop remains switched on per session.', 'osx360/2026-12-27-fullscreen-merge'],
+      ['Xenos GPU', 'The application OpenGL renderer and 64 KiB command ring are in main. Full-screen rendering is opt-in. The latest full-screen Quake 3 demo reached 28.2–29.0 fps; the default boot still uses the earlier GPU drivers.', 'osx360/2026-12-29-opengl-demo'],
+      ['Extra RAM', 'A test firmware gave Tiger 366 MiB instead of the default 272 MiB. Memory checks found no incorrect words; one start stopped at the firmware’s final line. The extra bank is not enabled by default.', 'osx360/2026-12-27-extra-memory'],
       ['Audio driver', 'The new XenonAudio is the default since 13 December 2026. A sound as the first of a boot is not tested yet.'],
       [
         'Wireless Xbox 360 controllers',
@@ -55,7 +56,7 @@ const support: SupportGroup[] = [
     status: 'open',
     title: 'Still needs work',
     items: [
-      ['Accelerated desktop', 'The GPU-drawn desktop is not on by default. A game’s OpenGL window on it stays empty, and OpenGL for applications is in test on development branches.'],
+      ['Accelerated desktop', 'The GPU-drawn desktop is not on by default. The OpenGL plug-in for applications is merged and installed per session; a game’s OpenGL window on the accelerated desktop still stays empty.'],
       ['Direct USB installation', 'Tiger’s installer can see and format the USB SSD. Installing directly from DVD to that SSD remains open.'],
       ['Broader USB support', 'Hubs, periodic transfers, UAS and hotplug remain outside the implemented OpenBIOS USB 2.0 path.'],
     ],
@@ -190,20 +191,25 @@ const timeline = await getProjectMilestones('osx360');
     </details>
     <details>
       <summary>What hardware works?</summary>
-      <p>The tested setup supports 720p and 1080p HDMI output with audio, wired Ethernet, booting from a directly attached USB SSD, and USB keyboard input. Three processors are the default. More processors, Xenos rendering, wireless controller input, and AltiVec emulation are experimental. <a class="text-link" href="#hardware-support">See the hardware support overview</a>.</p>
+      <p>The tested setup supports 720p and 1080p HDMI output with audio, wired Ethernet, booting from a directly attached USB SSD, and USB keyboard input. Three processors are the default. More processors, additional RAM, Xenos rendering, wireless controller input, and AltiVec emulation are experimental. <a class="text-link" href="#hardware-support">See the hardware support overview</a>.</p>
     </details>
     <details>
       <summary>How do I try the XenosTestBench demo?</summary>
       <p><a class="text-link" href="#xenos-demo">Open the browser demo</a>, choose a test and an output, then select <strong>Run test</strong>. The simulator compares the pixels in your browser and needs no console. You can also <a class="text-link" href="#xenos-captures">inspect real Xbox captures</a> and compare a pixel’s actual and expected RGB values.</p>
     </details>
     <details>
+      <summary>Is Mac OS X included?</summary>
+      <p>No. You need a disc of your own. Apple’s licence allows Mac OS X only on computers of Apple, and this project gives you no right to use it. Check your licence first.</p>
+    </details>
+    <details>
       <summary>What still needs work?</summary>
-      <p>The kernel full-screen path is merged and disabled by default. The application OpenGL renderer and larger command ring remain experimental; OpenGL windows on the accelerated desktop still need work. Running more than three processors, direct installation from DVD to a USB SSD, USB hubs and hotplug are also open. <a class="text-link" href="#timeline">See what’s planned next</a>.</p>
+      <p>The kernel full-screen path, application OpenGL renderer and larger command ring are merged and remain experimental. The application plug-in is enabled per session, and OpenGL windows on the accelerated desktop still need work. Running more than three processors, validating the extra memory bank, direct installation from DVD to a USB SSD, USB hubs and hotplug are also open. <a class="text-link" href="#timeline">See what’s planned next</a>.</p>
     </details>
   </section>
   <section class="wrap project-source" aria-labelledby="source-title">
     <h2 id="source-title">Project source and credits</h2>
     <p>The project builds on the original <a href="https://github.com/osx360">OSX360</a> work by Goldfish64, JoJo and other contributors. My work spans the OpenBIOS firmware fork and the companion driver fork.</p>
+    <p>This is an independent project, not made, supported or approved by Apple or Microsoft. Mac OS X and Xbox are trademarks of their respective owners. No Mac OS X is included. Apple’s licence allows it only on computers of Apple.</p>
     <aside class="driver-warning" id="source-driver-warning" aria-labelledby="source-driver-warning-title">
       <p id="source-driver-warning-title"><strong>Use at your own risk</strong></p>
       <p>{driverWarning}</p>
