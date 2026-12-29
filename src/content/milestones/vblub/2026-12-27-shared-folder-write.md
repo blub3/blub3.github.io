@@ -7,4 +7,4 @@ status: "Guest-tested · experimental"
 order: 2
 ---
 
-The write trials ran with guest isolation disabled. Safe write handling and integration with guest protection remain under development; new shared folders remain read-only in the standard configuration.
+The initial prototype trials ran with guest isolation disabled. On 28 December, the integrated Linux write option was tested by hand from Leopard, including preservation of changed and deleted files. New shares remain read-only unless write access is enabled for the selected machine and folder.
