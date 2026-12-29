@@ -4,21 +4,58 @@ import SponsorLink from '../components/SponsorLink.astro';
 
 interface Props {
   title?: string;
-  description?: string;
+  description: string;
+  socialImage?: { src: string; alt: string };
+  structuredData?: Record<string, unknown>;
+  noindex?: boolean;
 }
-const { title, description } = Astro.props;
+const {
+  title,
+  description,
+  socialImage = { src: '/social/blub3.jpg', alt: 'blub3 — software, media and modern code for older hardware' },
+  structuredData,
+  noindex = false,
+} = Astro.props;
 const { pathname } = Astro.url;
 const onProjects = pathname.startsWith('/projects/');
+const pageTitle = title ? `${title} | blub3` : 'blub3';
+const canonical = new URL(pathname === '/' ? '/' : pathname.replace(/\/?$/, '/'), Astro.site);
+const imageUrl = new URL(socialImage.src, Astro.site);
+const jsonLd = structuredData && JSON.stringify({
+  '@context': 'https://schema.org',
+  url: canonical.href,
+  ...structuredData,
+}).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {description && <meta name="description" content={description} />}
+    <meta name="description" content={description} />
     <meta name="theme-color" content="#f5f7f1" />
     <link rel="icon" type="image/png" href="/blub3.png" />
-    <title>{title ? `${title} | blub3` : 'blub3'}</title>
+    <title>{pageTitle}</title>
+    {noindex ? <meta name="robots" content="noindex, follow" /> : (
+      <>
+        <link rel="canonical" href={canonical.href} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="blub3" />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical.href} />
+        <meta property="og:image" content={imageUrl.href} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={socialImage.alt} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={imageUrl.href} />
+        <meta name="twitter:image:alt" content={socialImage.alt} />
+        {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
+      </>
+    )}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

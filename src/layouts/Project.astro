@@ -10,9 +10,31 @@ interface Props {
   project: CollectionEntry<'projects'>;
 }
 const { project } = Astro.props;
-const { title, summary, slug, status, images, repositories, docs, releases } = project.data;
+const { title, summary, slug, status, images, repositories, docs, releases, downloads, seo } = project.data;
+const description = seo?.description ?? summary;
+const application = seo?.application;
+const software = {
+  name: title,
+  description,
+  ...(seo && { image: new URL(seo.image.src, Astro.site).href }),
+};
+const structuredData = application && downloads ? {
+  '@type': 'SoftwareApplication',
+  ...software,
+  applicationCategory: application.category,
+  operatingSystem: application.operatingSystems,
+  softwareVersion: downloads.version,
+  downloadUrl: [downloads.windows, downloads.linux, ...(downloads.macos ? [downloads.macos] : [])],
+  ...(repositories.length && { sameAs: repositories.map(({ url }) => url) }),
+  ...(application.license && { license: application.license }),
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+} : repositories.length ? {
+  '@type': 'SoftwareSourceCode',
+  ...software,
+  codeRepository: repositories.map(({ url }) => url),
+} : undefined;
 ---
-<Site title={title} description={summary}>
+<Site title={seo?.title ?? title} description={description} socialImage={seo?.image} structuredData={structuredData}>
   {slug === 'huehuecoyotl' ? <Huehuecoyotl project={project} /> : slug === 'osx360' ? <XboxProject project={project} /> : slug === 'vblub' ? <VBlub project={project} /> : (
     <article class="wrap simple-page project-article">
       <a class="back-link" href="/projects/">All projects</a>
