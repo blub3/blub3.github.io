@@ -14,6 +14,12 @@ downloads:
   windows: https://github.com/blub3/huehuecoyotl/releases/download/v3.1.0/Huehuecoyotl-3.1.0-windows-x64.zip
   linux: https://github.com/blub3/huehuecoyotl/releases/download/v3.1.0/io.github.blub3.Huehuecoyotl.flatpak
   releaseNotes: https://github.com/blub3/huehuecoyotl/releases/tag/v3.1.0
+  macosBeta:
+    version: "3.2 beta 8"
+    dmg: https://github.com/blub3/huehuecoyotl/releases/download/v3.2.0-beta.8/Huehuecoyotl-3.2.0-b8-macOS-universal-adhoc.dmg
+    checksum: https://github.com/blub3/huehuecoyotl/releases/download/v3.2.0-beta.8/Huehuecoyotl-3.2.0-b8-macOS-universal-adhoc.dmg.sha256
+    installation: https://github.com/blub3/huehuecoyotl/blob/v3.2.0-beta.8/README.md#install-on-macos
+    releaseNotes: https://github.com/blub3/huehuecoyotl/releases/tag/v3.2.0-beta.8
 next:
   - title: Validate the macOS beta
     description: Beta 8 passed Intel tests. Native Apple Silicon launch and playback, live SMB, AirPlay receiver playback and disconnect, HDR, subtitle placement and the first-launch Gatekeeper flow still need checking. Notarization is also pending.

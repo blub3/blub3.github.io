@@ -2,8 +2,9 @@
 interface Props {
   manualUrl: string;
   hasDownloads: boolean;
+  hasMacosBeta: boolean;
 }
-const { manualUrl, hasDownloads } = Astro.props;
+const { manualUrl, hasDownloads, hasMacosBeta } = Astro.props;
 ---
 <section class="wrap feature-section hue-faq" id="faq" aria-labelledby="faq-title">
   <h2 id="faq-title">Frequently asked questions</h2>
@@ -14,7 +15,7 @@ const { manualUrl, hasDownloads } = Astro.props;
     </details>
     <details>
       <summary>Is there a macOS version?</summary>
-      <p>The native macOS 3.2 beta 8 supports macOS 13 Ventura and newer, with a universal Intel and Apple Silicon build. Beta 8 has been tested on Intel, and beta 1 passed native Apple Silicon playback tests. Notarization and beta 8 native Apple Silicon playback checks are pending. <a href="https://github.com/blub3/huehuecoyotl/pull/230">Follow the macOS pull request</a>.</p>
+      <p>The native macOS 3.2 beta 8 supports macOS 13 Ventura and newer, with a universal Intel and Apple Silicon build. Beta 8 has been tested on Intel, and beta 1 passed native Apple Silicon playback tests. Notarization and beta 8 native Apple Silicon playback checks are pending. {hasMacosBeta && <><a href="#macos-download">Get the macOS beta</a> or </>}<a href="https://github.com/blub3/huehuecoyotl/pull/230">follow the macOS pull request</a>.</p>
     </details>
     <details>
       <summary>Where can I find the current development version?</summary>
