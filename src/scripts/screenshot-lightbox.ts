@@ -8,9 +8,9 @@ function clamp(value: number, min: number, max: number) {
 }
 
 export function setupScreenshotLightbox(dialog: HTMLDialogElement) {
-  const links = Array.from(dialog.closest('.hue-page')!
+  const links = Array.from(dialog.closest('[data-screenshot-gallery]')!
     .querySelectorAll<HTMLAnchorElement>('[data-screenshot-title]'));
-  const stage = dialog.querySelector<HTMLElement>('.hue-lightbox-stage')!;
+  const stage = dialog.querySelector<HTMLElement>('.screenshot-lightbox-stage')!;
   const image = stage.querySelector('img')!;
   const title = dialog.querySelector('[data-title]')!;
   const count = dialog.querySelector('[data-count]')!;
@@ -56,7 +56,7 @@ export function setupScreenshotLightbox(dialog: HTMLDialogElement) {
     current = (index + links.length) % links.length;
     const link = links[current];
     const thumbnail = link.querySelector('img')!;
-    aspectRatio = thumbnail.width && thumbnail.height
+    aspectRatio = thumbnail.hasAttribute('width') && thumbnail.hasAttribute('height')
       ? Number(thumbnail.getAttribute('width')) / Number(thumbnail.getAttribute('height'))
       : 16 / 9;
     title.textContent = link.dataset.screenshotTitle!;
