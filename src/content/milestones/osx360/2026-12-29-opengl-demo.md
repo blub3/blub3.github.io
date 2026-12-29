@@ -4,7 +4,7 @@ label: Full-screen Quake 3 demo reaches 28–29 fps
 title: The updated OpenGL renderer approaches 30 fps in the full-screen demo
 summary: "The r53h application OpenGL plug-in merged into main. In a console test with experimental settings enabled, the full-screen Quake 3 built-in demo reached 28.2–29.0 frames per second."
 status: "Console-tested · merged, opt-in"
-order: 1
+order: 4
 source:
   label: "Read the latest graphics test measurements"
   url: https://github.com/blub3/osx360-drivers/blob/c664f2681192e29738c620e679baa622450912f6/README.md#latest-milestones

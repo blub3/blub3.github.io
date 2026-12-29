@@ -37,8 +37,8 @@ const support: SupportGroup[] = [
     title: 'Experimental',
     items: [
       ['Multicore CPU', 'The corrected three-processor default boot passed on 26 December 2026. More processors still stop the console after minutes to hours.', 'osx360/2026-12-26-default-boot'],
-      ['Xenos GPU', 'The application OpenGL renderer and 64 KiB command ring are in main. Full-screen rendering is opt-in. The latest full-screen Quake 3 demo reached 28.2–29.0 fps; the default boot still uses the earlier GPU drivers.', 'osx360/2026-12-29-opengl-demo'],
-      ['Extra RAM', 'A test firmware gave Tiger 366 MiB instead of the default 272 MiB. Memory checks found no incorrect words; one start stopped at the firmware’s final line. The extra bank is not enabled by default.', 'osx360/2026-12-27-extra-memory'],
+      ['Xenos GPU', 'The application OpenGL renderer and 64 KiB command ring are in main. An opt-in development renderer reached 37.8 fps in the full-screen Quake 3 demo and completed 49 later scripted maps. Stability testing remains open, and the default boot still uses earlier drivers.', 'osx360/2026-12-29-gpu-scripted-maps'],
+      ['Extra RAM', 'A test firmware gave Tiger 366 MiB instead of the default 272 MiB. Memory checks found no incorrect words; one start stopped at the firmware’s final line. A new longer memory-hold test has passed on a G5 host and awaits console testing.', 'osx360/2026-12-29-memory-hold-test'],
       ['Audio driver', 'The new XenonAudio is the default since 13 December 2026. A sound as the first of a boot is not tested yet.'],
       [
         'Wireless Xbox 360 controllers',

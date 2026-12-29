@@ -7,7 +7,7 @@ status: "Guest-tested · Windows and Linux hosts"
 order: 1
 ---
 
-**Windows.** The session lasted less than an hour. Mouse movements worked after a repair, and Windows automated tests passed. Installing a guest and Radeon 3D on Windows remain untested.
+**Windows.** The session lasted less than an hour. Mouse movements worked after a repair, and Windows automated tests passed. Radeon 3D was tested on Windows the following day. Installing a guest on Windows remains untested.
 
 **Shared folders.** A guest can be allowed to change files in one shared folder on Linux. The option is off by default and applies to one machine and one folder. A Leopard test saved a changed text file and retained the previous text and a deleted picture. The retained versions are not a backup.
 
