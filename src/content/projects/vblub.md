@@ -1,14 +1,14 @@
 ---
 title: vBlub
 slug: vblub
-summary: A PowerPC Mac emulator and virtual machine manager written in Rust for modern x86-64 computers.
+summary: An open-source PowerPC G4 emulator and machine manager with direct CPU translation, GPU-accelerated Radeon graphics and full-machine snapshots.
 status: experimental
 draft: false
 category: Emulator
 featuredOrder: 3
 seo:
   title: "vBlub – PowerPC G4 Emulator for Windows, Linux & Intel macOS"
-  description: "vBlub is a free, open-source PowerPC G4 emulator and virtual machine manager with Vulkan graphics. Public beta for x86-64 Windows, Linux and Intel macOS."
+  description: "Free, open-source PowerPC G4 emulation with direct CPU translation, Vulkan Radeon 3D and full-machine snapshots. Beta for Windows, Linux and Intel macOS."
   image:
     src: /social/vblub.jpg
     alt: vBlub logo and actual virtual machine manager, with public beta host platforms

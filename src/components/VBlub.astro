@@ -22,32 +22,40 @@ const { project } = Astro.props;
 const { downloads } = project.data;
 const timeline = await getProjectMilestones('vblub');
 const features = [
-  { mark: 'PPC', title: 'PowerPC execution', description: 'G4 instructions translated to x86-64, with a reference interpreter and AltiVec. Two concurrent processors have been tested in Leopard and remain experimental.' },
-  { mark: '3D', title: 'Radeon graphics', description: 'Radeon 9700 and 9000 Pro emulation rendered through Vulkan. Quake III Arena was played by hand at 1600 × 1200 on Mac OS 9.2.2. Its demo runs at 51 to 60 frames per second on a Linux PC with an RTX 3080; Radeon gameplay was also tested on Windows. Broader game compatibility remains open.' },
-  { mark: 'NET', title: 'Guest networking', description: 'Closed by default. Allow internet access, networks between guests, port forwarding and simulated slower connections as needed.' },
-  { mark: 'I/O', title: 'Disk and device access', description: 'Growing disks, image copies and optional Linux shared-folder writing. A physical USB stick passed through to Leopard on Linux Mint supported reading and writing. Other USB device types remain open.' },
-  { mark: 'CLI', title: 'Local control', description: 'Manage machines from the command line, integrate through the local API, or enable password-protected local VNC.' },
-  { mark: 'MCP', title: 'AI assistants', description: 'Let an MCP-capable assistant see a guest, interact with it or manage snapshots, with permissions per machine and an activity log. Claude Code was tested once on Linux, viewing Leopard, typing and taking a snapshot.', assistant: true },
+  { mark: 'HW', title: 'The Power Mac G4 architecture', description: 'The virtual board models UniNorth, KeyLargo, PCI and AGP alongside the G4 processor. Its firmware and emulated devices provide the hardware environment for classic Mac software. More original Mac configurations are planned.' },
+  { mark: 'PPC', title: 'Direct PowerPC translation', description: 'A dedicated just-in-time (JIT) compiler turns PowerPC instructions directly into native x86-64 code. A reference interpreter, memory management and AltiVec vector instructions underpin the CPU core. Concurrent G4 processors remain experimental.' },
+  { mark: '3D', title: 'GPU-accelerated Radeon graphics', description: 'Emulated Radeon 9700 and 9000 Pro cards use the host GPU through Vulkan, including MoltenVK on Intel Macs, with original guest graphics drivers. Graphics have been tested on all three host platforms. Broader game compatibility remains open.' },
+  { mark: 'RAM', title: 'Preserve the entire machine', description: 'A versioned, fixed-endian format saves the emulated hardware, memory and graphics state. Snapshots pair it with layered virtual disks so an entire working session can be restored. Translated CPU code is rebuilt when needed.' },
+  { mark: 'ISO', title: 'Per-machine isolation', description: 'Each running guest has its own process. On Linux and macOS, OS-level sandboxing limits access to host files. Windows restricts launching other processes, while full host-file isolation remains open.' },
+  { mark: 'NET', title: 'Controlled guest connectivity', description: 'Networking is closed by default. Connect individual machines to the internet, to each other or to selected host services. Simulate slower connections, or forward ports with explicit controls.' },
+  { mark: 'I/O', title: 'Storage and real devices', description: 'Growing disk images, disk checks and imports support preservation workflows. Read-only physical disks are supported on Linux and macOS, with macOS testing still pending. Linux USB storage handover was tested for reads and writes in Leopard.' },
+  { mark: 'CLI', title: 'Scriptable machine management', description: 'Manage machines from the command line, build your own integrations through a documented local JSON API, or enable password-protected local VNC for viewing and control.' },
+  { mark: 'MCP', title: 'AI assistants, with permission', description: 'An MCP-capable assistant can inspect a guest, interact with it or manage snapshots through per-machine permissions and an activity log. Claude Code was tested on Linux, viewing Leopard, typing and taking a snapshot.', assistant: true },
 ];
 const models = [
-  { art: 'mdd', title: 'Power Mac G4', status: 'Version 1 · public beta', description: 'Current architecture target.', current: true },
-  { art: 'cube', title: 'Power Mac G4 Cube', status: 'Version 2 · planned', description: 'Model-specific configuration.' },
-  { art: 'imac', title: 'iMac G3', status: 'Version 2 · planned', description: 'More PowerPC systems.' },
-  { art: 'g5', title: 'Power Mac G5', status: 'Version 2 · planned', description: 'New boards and processors.' },
+  { art: 'mdd', title: 'Power Mac G4', status: 'Version 1 · public beta', description: 'G4 7400 and 7455 processor options and Radeon graphics.', current: true },
+  { art: 'cube', title: 'Power Mac G4 Cube', status: 'Version 2.0 · planned', description: 'Model-specific hardware and original options.' },
+  { art: 'imac', title: 'iMac G3', status: 'Version 2.0 · planned', description: 'More PowerPC systems.' },
+  { art: 'g5', title: 'Power Mac G5', status: 'Version 2.2 · planned', description: 'New boards and processors.' },
 ];
 const roadmap = [
-  { version: '1.0', title: 'G4 foundations', description: 'First public beta available. Further speed, parallel CPU and 3D work planned.' },
-  { version: '2.0', title: 'Mac catalogue', description: 'G3, more G4 models, G5 and original configurations.' },
-  { version: '2.1–2.2', title: 'Guest tools and graphics', description: 'Clipboard, resolution and planned Voodoo cards.' },
-  { version: '2.5', title: 'Earlier PowerPC Macs', description: '601, 603 and 604 models with supplied ROMs.' },
+  { version: '1.0', title: 'Power Mac G4 foundations', description: 'Public beta available.' },
+  { version: '2.0', title: 'More G4 Macs, and G3 Macs from the first iMac on', description: 'Planned.' },
+  { version: '2.1', title: 'The original graphics chips of these Macs', description: 'Planned.' },
+  { version: '2.2', title: 'Power Mac G5 and iMac G5', description: 'Planned.' },
+  { version: '2.3', title: 'Guest tools', description: 'Clipboard, resolution, files by drag and drop. Planned.' },
+  { version: '2.4', title: 'Voodoo cards', description: 'Planned.' },
+  { version: '2.5', title: 'PowerPC Macs before the first iMac', description: '601, 603, 604, early G3, with ROMs supplied by the user. Planned.' },
 ];
 const faq = [
   { question: 'Can I download vBlub yet?', answer: downloads ? `Yes. vBlub ${downloads.version} is a public prerelease for Linux, Windows and Intel macOS. The packages are unsigned and hardware coverage is limited.` : 'Check the public vBlub repository for current availability.', link: downloads ? { label: 'View beta downloads', href: '#downloads' } : undefined },
-  { question: 'Which hosts are supported?', answer: 'vBlub targets x86-64 Linux, Windows and Intel macOS 12 or newer. On Windows, Mac OS 9.2.2 and Quake III Arena with the Radeon 9000 Pro have been tested by hand. Installing a guest on Windows has not been tried. Leopard was also tested by hand with Radeon 9700 graphics on an Intel Mac.' },
-  { question: 'Are Mac OS and graphics ROMs included?', answer: 'No. You need discs and ROMs of your own. Apple’s licences restrict Mac OS X to Apple computers and Mac OS 9 to computers originally shipped with a licensed version of Mac OS, and vBlub gives you no right to use either. Check your licence first. The emulator code is licensed under Apache 2.0.' },
+  { question: 'Which hosts are supported?', answer: 'vBlub targets x86-64 Linux, Windows and Intel macOS 12 or newer. Used by hand on Linux Mint with X11 and an NVIDIA graphics card. Wayland, AMD and Intel graphics have not been tried. On Windows, Mac OS 9.2.2 and Quake III Arena with the Radeon 9000 Pro have been tested by hand. Installing a guest on Windows has not been tried. Leopard was also tested by hand with Radeon 9700 graphics on an Intel Mac.' },
+  { question: 'Which guest systems have been tested?', answer: 'Mac OS 9.1, Mac OS 9.2.2 and Mac OS X 10.2 Jaguar through 10.5 Leopard have all reached their desktops. Leopard has received the most hands-on testing. Installation from an original Mac OS 9.2.2 disc remains untested, and each guest has specific limitations.', link: { label: 'Read the beta test results', href: '#timeline' } },
+  { question: 'Are Mac OS and graphics ROMs included?', answer: "No. You need discs and ROMs of your own. The Radeon 9700 is meant for Mac OS X, the Radeon 9000 Pro for games in Mac OS 9. Each needs the ROM of a Mac version of that card, which you supply. Apple's licences allow Mac OS X only on computers of Apple, and Mac OS 9 only on those that Apple made or licensed. vBlub gives you no right to use either. Check your licence and the law of your country first. The emulator code is licensed under Apache 2.0." },
+  { question: 'What are the known limits?', answer: 'Mac OS 9.2.2 cannot sleep, and now and then it stands still for some minutes after its start. Suspend the machine instead of letting it sleep. On older computers, vBlub is clearly slower than a real G4.' },
   { question: 'Can an AI assistant use my machines?', answer: 'The optional MCP integration exposes controls you explicitly enable. Claude Code was tested on Linux, viewing Leopard, typing and taking a snapshot. The feature is off by default.' },
   { question: 'Can I pass through USB storage?', answer: 'The beta supports USB sticks and disks on Linux using an optional helper installed by an administrator. A FAT32 USB stick was tested for reading and writing from Leopard on Linux Mint. Additional storage devices, guest systems and other USB device classes remain to be tested.' },
-  { question: 'Can I emulate a G3 or G5 already?', answer: 'The first architecture target is Power Mac G4. Additional boards, processors and exact model configurations are planned for later versions.' },
+  { question: 'Can I emulate a G3 or G5 already?', answer: 'Not yet. Version 1 emulates a Power Mac G4. More G4 models and the G3 Macs from the first iMac on are planned for version 2.0, the G5 for version 2.2.' },
 ];
 ---
 <div class="v-page" data-screenshot-gallery>
@@ -59,7 +67,7 @@ const faq = [
           <p class="label">PowerPC emulator &amp; machine manager</p>
           <h1><Image class="v-headline-logo" src={logo} width={256} alt="" loading="eager" /><span class="v-wordmark">{project.data.title}<span class="v-title-dot">.</span></span></h1>
           <p class="v-tagline">PowerPC Macs<br />on modern hardware.</p>
-          <p class="lead">vBlub emulates the hardware of a Power Mac G4 on x86-64 computers. Manage entire virtual machines, preserve their state, and explore the hardware of another era.</p>
+          <p class="lead">Open-source PowerPC G4 emulation with direct CPU translation, GPU-accelerated Radeon graphics and full-machine snapshots, in a modern Rust application.</p>
           <p class="v-status"><i aria-hidden="true"></i>{downloads ? `Public prerelease · ${downloads.version}` : 'In development'}</p>
         </div>
         <div class="v-hero-visual">
@@ -75,6 +83,20 @@ const faq = [
           <LatestMilestone entry={timeline[0]} />
         </div>
       </div>
+      <dl class="v-proof">
+        <div>
+          <dt>Guest system testing</dt>
+          <dd><strong>6 versions</strong><span>Mac OS 9.1, 9.2.2 and OS X 10.2–10.5 reached the desktop.</span></dd>
+        </div>
+        <div>
+          <dt>Repeatable boot tests</dt>
+          <dd><strong>600 / 600</strong><span>Successful Leopard and Mac OS 9.2.2 starts on one Linux host.</span></dd>
+        </div>
+        <div>
+          <dt>Accelerated 3D</dt>
+          <dd><strong>51–60 fps</strong><span>Quake III Arena demo on Linux with an RTX 3080 and Radeon 9000 Pro emulation.</span></dd>
+        </div>
+      </dl>
     </div>
   </section>
   <nav class="v-jump" aria-label="Project sections">
@@ -97,10 +119,10 @@ const faq = [
     <div class="wrap v-section machine-grid">
       <div class="machine-copy">
         <p class="label">Machine management</p>
-        <h2 id="machines-title">Your own virtual Mac collection.</h2>
-        <p class="lead">Keep multiple machines running, pause or suspend them, clone a clean installation, and return to a saved state, including open applications.</p>
+        <h2 id="machines-title">Preserve entire working systems.</h2>
+        <p class="lead">Organize virtual Macs into a collection. Run several machines, pause or suspend a session, clone a base installation and return to a saved state with its open applications.</p>
         <dl class="manager-features">
-          <div><dt>Snapshots and templates</dt><dd>Save memory and disks together, reuse a base installation, or make a linked clone.</dd></div>
+          <div><dt>Snapshots and templates</dt><dd>Preserve memory, device state and disk layers together. Branch from a saved point, reuse a template, or make a linked or independent clone.</dd></div>
           <div><dt>Networks and storage</dt><dd>Share folders, set up networks between guests, and use growing disk images. On Linux, a guest can be allowed to change files in a shared folder. This is off by default, applies to one machine and one folder, and keeps the old versions of changed files. It was tried by hand from Leopard.</dd></div>
           <div><dt>Full screen and control</dt><dd>Switch between running machines, monitor activity, and manage them from the command line.</dd></div>
         </dl>
@@ -113,8 +135,8 @@ const faq = [
     <div class="v-feature-intro">
       <div>
         <p class="label">Under the hood</p>
-        <h2 id="features-title">More than a boot screen.</h2>
-        <p class="lead">PowerPC instructions and Radeon graphics are emulated on modern host hardware.</p>
+        <h2 id="features-title">PowerPC emulation, from the chipset up.</h2>
+        <p class="lead">Written in Rust, vBlub brings together a hardware-oriented G4 core, native instruction translation, GPU rendering, versioned machine state and fine-grained control.</p>
       </div>
       <VBlubArtwork />
     </div>
@@ -134,14 +156,14 @@ const faq = [
     <DevelopmentTimeline
       entries={timeline}
       next={project.data.next}
-      intro="From first boot to real 3D. Follow the breakthroughs, what they proved and where development is headed."
+      intro="From the first working desktop to accelerated graphics, repeatable boot tests and the public beta. Explore the results, test conditions and work still underway."
     />
   </div>
 
   <section class="wrap v-section" id="roadmap" aria-labelledby="roadmap-title">
     <p class="label">Roadmap</p>
     <h2 id="roadmap-title">A growing collection of PowerPC Macs.</h2>
-    <p class="lead">The first target is a G4. Later versions are planned to model more of the original Mac hardware and offer period-appropriate configurations.</p>
+    <p class="lead">The first target is Power Mac G4 hardware. The planned catalogue will expand to additional G4, G3 and G5 models, with original processor, chipset and device configurations where available. Versions 2.0 to 2.5 are planned and not available yet.</p>
     <div class="v-catalog">
       {models.map(({ art, title, status, description, current }) => (
         <article>
