@@ -22,6 +22,11 @@
 .v-hero .button--outline { border-color: #63839a; }
 .v-hosts { color: #97b5c9; margin-top: 1.15rem; font: 600 .83rem/1.6 var(--mono); }
 .v-hosts span { color: #7bc8f3; }
+.v-proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2rem); margin: clamp(2rem, 5vw, 3.5rem) 0 0; padding-top: 1.4rem; border-top: 1px solid #536e84; }
+.v-proof dt { color: #a4c6dc; font: 650 .77rem/1.45 var(--mono); letter-spacing: .035em; text-transform: uppercase; }
+.v-proof dd { margin: .35rem 0 0; }
+.v-proof strong { display: block; color: #b6e3fc; font-size: clamp(1.7rem, 3vw, 2.45rem); line-height: 1.15; letter-spacing: -.045em; }
+.v-proof dd span { display: block; margin-top: .35rem; max-width: 22rem; color: #c2d3e2; font-size: .9rem; }
 .v-hero-visual {
   grid-area: capture;
   position: relative;
@@ -210,6 +215,11 @@
 }
 @media (max-width: 720px) {
   .machine-grid,.v-faq { grid-template-columns:1fr; }
+  .v-proof { grid-template-columns: 1fr; gap: .9rem; }
+  .v-proof > div { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); align-items: start; gap: .8rem; }
+  .v-proof > div + div { border-top: 1px solid #536e8466; padding-top: .9rem; }
+  .v-proof dt { padding-top: .3rem; }
+  .v-proof dd { margin: 0; }
   .v-hero { padding-bottom:2.9rem; }
   .roadmap-steps { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .v-feature-intro { grid-template-columns: 1fr; }
