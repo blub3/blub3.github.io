@@ -34,24 +34,28 @@ const features = [
 ];
 const models = [
   { art: 'mdd', title: 'Power Mac G4', status: 'Version 1 · public beta', description: 'G4 7400 and 7455 processor options and Radeon graphics.', current: true },
-  { art: 'cube', title: 'Power Mac G4 Cube', status: 'Version 2 · planned', description: 'Model-specific hardware and original options.' },
-  { art: 'imac', title: 'iMac G3', status: 'Version 2 · planned', description: 'More PowerPC systems.' },
-  { art: 'g5', title: 'Power Mac G5', status: 'Version 2 · planned', description: 'New boards and processors.' },
+  { art: 'cube', title: 'Power Mac G4 Cube', status: 'Version 2.0 · planned', description: 'Model-specific hardware and original options.' },
+  { art: 'imac', title: 'iMac G3', status: 'Version 2.0 · planned', description: 'More PowerPC systems.' },
+  { art: 'g5', title: 'Power Mac G5', status: 'Version 2.2 · planned', description: 'New boards and processors.' },
 ];
 const roadmap = [
-  { version: '1.0', title: 'G4 foundations', description: 'First public beta available. Further speed, parallel CPU and 3D work planned.' },
-  { version: '2.0', title: 'Mac hardware catalogue', description: 'G3, more G4 models and G5, with configurations reflecting the hardware of each model.' },
-  { version: '2.1–2.2', title: 'Guest tools and graphics', description: 'Clipboard, resolution and planned Voodoo cards.' },
-  { version: '2.5', title: 'Earlier PowerPC Macs', description: '601, 603 and 604 models with supplied ROMs.' },
+  { version: '1.0', title: 'Power Mac G4 foundations', description: 'Public beta available.' },
+  { version: '2.0', title: 'More G4 Macs, and G3 Macs from the first iMac on', description: 'Planned.' },
+  { version: '2.1', title: 'The original graphics chips of these Macs', description: 'Planned.' },
+  { version: '2.2', title: 'Power Mac G5 and iMac G5', description: 'Planned.' },
+  { version: '2.3', title: 'Guest tools', description: 'Clipboard, resolution, files by drag and drop. Planned.' },
+  { version: '2.4', title: 'Voodoo cards', description: 'Planned.' },
+  { version: '2.5', title: 'PowerPC Macs before the first iMac', description: '601, 603, 604, early G3, with ROMs supplied by the user. Planned.' },
 ];
 const faq = [
   { question: 'Can I download vBlub yet?', answer: downloads ? `Yes. vBlub ${downloads.version} is a public prerelease for Linux, Windows and Intel macOS. The packages are unsigned and hardware coverage is limited.` : 'Check the public vBlub repository for current availability.', link: downloads ? { label: 'View beta downloads', href: '#downloads' } : undefined },
-  { question: 'Which hosts are supported?', answer: 'vBlub targets x86-64 Linux, Windows and Intel macOS 12 or newer. On Windows, Mac OS 9.2.2 and Quake III Arena with the Radeon 9000 Pro have been tested by hand. Installing a guest on Windows has not been tried. Leopard was also tested by hand with Radeon 9700 graphics on an Intel Mac.' },
+  { question: 'Which hosts are supported?', answer: 'vBlub targets x86-64 Linux, Windows and Intel macOS 12 or newer. Used by hand on Linux Mint with X11 and an NVIDIA graphics card. Wayland, AMD and Intel graphics have not been tried. On Windows, Mac OS 9.2.2 and Quake III Arena with the Radeon 9000 Pro have been tested by hand. Installing a guest on Windows has not been tried. Leopard was also tested by hand with Radeon 9700 graphics on an Intel Mac.' },
   { question: 'Which guest systems have been tested?', answer: 'Mac OS 9.1, Mac OS 9.2.2 and Mac OS X 10.2 Jaguar through 10.5 Leopard have all reached their desktops. Leopard has received the most hands-on testing. Installation from an original Mac OS 9.2.2 disc remains untested, and each guest has specific limitations.', link: { label: 'Read the beta test results', href: '#timeline' } },
-  { question: 'Are Mac OS and graphics ROMs included?', answer: 'No. You need discs and ROMs of your own. Apple’s licences restrict Mac OS X to Apple computers and Mac OS 9 to computers originally shipped with a licensed version of Mac OS, and vBlub gives you no right to use either. Check your licence first. The emulator code is licensed under Apache 2.0.' },
+  { question: 'Are Mac OS and graphics ROMs included?', answer: "No. You need discs and ROMs of your own. The Radeon 9700 is meant for Mac OS X, the Radeon 9000 Pro for games in Mac OS 9. Each needs the ROM of a Mac version of that card, which you supply. Apple's licences allow Mac OS X only on computers of Apple, and Mac OS 9 only on those that Apple made or licensed. vBlub gives you no right to use either. Check your licence and the law of your country first. The emulator code is licensed under Apache 2.0." },
+  { question: 'What are the known limits?', answer: 'Mac OS 9.2.2 cannot sleep, and now and then it stands still for some minutes after its start. Suspend the machine instead of letting it sleep. On older computers, vBlub is clearly slower than a real G4.' },
   { question: 'Can an AI assistant use my machines?', answer: 'The optional MCP integration exposes controls you explicitly enable. Claude Code was tested on Linux, viewing Leopard, typing and taking a snapshot. The feature is off by default.' },
   { question: 'Can I pass through USB storage?', answer: 'The beta supports USB sticks and disks on Linux using an optional helper installed by an administrator. A FAT32 USB stick was tested for reading and writing from Leopard on Linux Mint. Additional storage devices, guest systems and other USB device classes remain to be tested.' },
-  { question: 'Can I emulate a G3 or G5 already?', answer: 'The first architecture target is Power Mac G4. Additional boards, processors and exact model configurations are planned for later versions.' },
+  { question: 'Can I emulate a G3 or G5 already?', answer: 'Not yet. Version 1 emulates a Power Mac G4. More G4 models and the G3 Macs from the first iMac on are planned for version 2.0, the G5 for version 2.2.' },
 ];
 ---
 <div class="v-page" data-screenshot-gallery>
@@ -159,7 +163,7 @@ const faq = [
   <section class="wrap v-section" id="roadmap" aria-labelledby="roadmap-title">
     <p class="label">Roadmap</p>
     <h2 id="roadmap-title">A growing collection of PowerPC Macs.</h2>
-    <p class="lead">The first target is Power Mac G4 hardware. The planned catalogue will expand to additional G4, G3 and G5 models, with original processor, chipset and device configurations where available.</p>
+    <p class="lead">The first target is Power Mac G4 hardware. The planned catalogue will expand to additional G4, G3 and G5 models, with original processor, chipset and device configurations where available. Versions 2.0 to 2.5 are planned and not available yet.</p>
     <div class="v-catalog">
       {models.map(({ art, title, status, description, current }) => (
         <article>
